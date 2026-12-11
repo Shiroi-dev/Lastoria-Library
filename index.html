@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+DW+Pica:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+DW+Pica:ital@0;1&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
 <style>
 /* Palette: encre de nuit, parchemin, bougie (chaud = humain, Lastoria), sang séché, givre (froid = Eterna, rare).
    Layout: une bibliothèque à rayons (accueil en dos de livres), une salle de lecture par texte. */
@@ -454,6 +454,44 @@ nav a:hover{background-size:100% 1px}
 .sharepage p{font-size:20px;line-height:1.55;margin:0 0 14px}
 .sharepage.fol p{font-size:22px}
 .sharepage .sig{margin-top:22px;text-align:right;font-family:var(--display);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#6a5236}
+/* ===== v6 : catégories, rayons rangés, écriture de 1400 ===== */
+:root{--black:'UnifrakturCook','IM Fell English SC','IM Fell English',Georgia,serif}
+.brand{font-family:var(--black);font-size:25px;font-weight:700;letter-spacing:.01em}
+.hero h1,.title-block h1{font-family:var(--black);font-weight:700;letter-spacing:.01em;text-transform:none}
+.title-block::after{content:"✠  ❦  ✠";display:block;color:var(--candle);opacity:.75;letter-spacing:.35em;margin:8px 0 6px;font-size:15px}
+#cine .ct{font-family:var(--black);font-weight:700;letter-spacing:.01em}
+.beast h3,.card h3{font-family:var(--black);font-weight:700;letter-spacing:.01em}
+.beast h3{font-size:30px}.card h3{font-size:25px}
+/* menu par catégories */
+.ng{position:relative}
+.ngb{font:inherit;font-size:16px;background:none;border:0;border-bottom:1px solid transparent;color:var(--parch-dim);cursor:pointer;padding:2px 0}
+.ngb:hover,.ng:hover .ngb,.ng.cur .ngb,.ng.open .ngb{color:var(--parch);border-bottom-color:var(--candle)}
+.nm{position:absolute;top:100%;left:-14px;min-width:240px;padding:10px 14px 8px;background:#120d09;border:1px solid var(--line);border-top:2px solid var(--candle);box-shadow:0 14px 30px rgba(0,0,0,.7);display:none;z-index:12}
+.ng:hover .nm,.ng:focus-within .nm,.ng.open .nm{display:block;animation:fadein .2s both}
+.nm a{display:block;padding:6px 0;white-space:nowrap}
+@media (max-width:860px){.ng{flex:0 0 100%}.nm{position:static;display:block;border:0;box-shadow:none;background:none;padding:2px 0 2px 14px}.ngb{pointer-events:none}.ngb::after{content:""}}
+/* rayons */
+.shelf-hint{margin:30px 0 -14px;color:var(--parch-dim);font-style:italic;font-size:17px}
+.pointer{display:inline-block;color:var(--candle);font-size:22px;animation:point 1.6s ease-in-out infinite}
+@keyframes point{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+.shelves{display:grid;gap:12px;margin-top:34px}
+.row{position:relative;padding-top:30px}
+.row .shelf{margin:0;min-height:250px}
+.plaque{position:absolute;top:0;left:14px;font-family:var(--display);font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#2a1c10;background:linear-gradient(#cfa95e,#9a7432);padding:3px 18px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,236,170,.45);z-index:1}
+.plaque::before,.plaque::after{content:"";position:absolute;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#5a3f16}
+.plaque::before{left:6px}.plaque::after{right:6px}
+.spine{animation:peek 11s ease-in-out infinite}
+.s2{animation-delay:-2s}.s3{animation-delay:-4s}.s4{animation-delay:-6s}.s7{animation-delay:-8s}.s5{animation-delay:-10s}.s6{animation-delay:-1s}
+.spine:hover,.spine:focus-visible{animation-play-state:paused}
+@keyframes peek{0%,90%,100%{translate:0 0}94%{translate:0 -9px}}
+/* pages du livre : écriture de 1400 */
+.pages h2,.pages h2:first-of-type{font-family:var(--black);font-weight:700;font-size:31px;text-align:center;color:#8c2d24;letter-spacing:.01em;text-transform:none;margin:1.1em 0 .5em}
+.pages h2::after{content:"❦";display:block;font-size:.5em;color:#9c6a14;margin-top:2px}
+.pages p{color:#2b1b0e;line-height:1.58}
+.pages h2 + p::first-letter,.pages h2:first-of-type + p::first-letter{font-family:var(--black);font-weight:700;font-size:3.9em;float:left;line-height:.8;padding:7px 9px 2px 5px;margin:2px 8px 0 0;color:#8c2d24;background:rgba(156,106,20,.14);border:1.5px solid #9c6a14;border-radius:2px}
+.pages h2 + p::first-line{font-variant:small-caps;letter-spacing:.05em}
+.pages p:not(h2 + p):not(.byline)::before{content:"¶\00a0";color:#8c2d24}
+.leaf::before{content:"";position:absolute;inset:12px;border:1px solid rgba(90,55,20,.38);box-shadow:inset 0 0 0 4px transparent,inset 0 0 0 5px rgba(90,55,20,.2);pointer-events:none}
 .copybtn{margin-top:18px;display:block}
 @media (max-width:520px){.snd:not(.on) .layers,.snd:not(.on) input{display:none}}
 @media (prefers-reduced-motion:reduce){.ember{display:none}.rum.tut,.kw.tut{animation:none;background-color:rgba(227,168,78,.2)}}
@@ -467,14 +505,19 @@ nav a:hover{background-size:100% 1px}
 <header class="top"><div class="top-in">
   <a class="brand" href="#accueil" data-i="brand">Bibliothèque de Lastoria</a>
   <div class="candles" id="candles" role="img"></div>
-  <nav id="nav">
-    <a href="#cure" data-r="cure" data-i="nav_cure">Le livre du curé</a>
-    <a href="#fol" data-r="fol" data-i="nav_fol">Le feuillet du fol</a>
-    <a href="#colons" data-r="colons" data-i="nav_colons">Les premiers colons</a>
-    <a href="#terres" data-r="terres" data-i="nav_terres">Les terres</a>
-    <a href="#bestiaire" data-r="bestiaire" data-i="nav_best">Bestiaire des rumeurs</a>
-    <a href="#chronologie" data-r="chronologie" data-i="nav_chrono">Chronologie</a>
-    <a href="#galerie" data-r="galerie" data-i="nav_gal">Pages à partager</a>
+  <nav id="nav" aria-label="Catégories">
+    <div class="ng" id="ng-hist">
+      <button class="ngb" id="ngb-hist" type="button" aria-haspopup="true" aria-expanded="false"><span data-i="cat_hist">Histoires</span> ▾</button>
+      <div class="nm">
+        <a href="#cure" data-r="cure" data-i="nav_cure">Le livre du curé</a>
+        <a href="#fol" data-r="fol" data-i="nav_fol">Le feuillet du fol</a>
+        <a href="#colons" data-r="colons" data-i="nav_colons">Les premiers colons</a>
+      </div>
+    </div>
+    <a href="#terres" data-r="terres" data-i="cat_map">Carte</a>
+    <a href="#bestiaire" data-r="bestiaire" data-i="cat_best">Bestiaire</a>
+    <a href="#chronologie" data-r="chronologie" data-i="cat_chrono">Chronologie</a>
+    <a href="#galerie" data-r="galerie" data-i="cat_share">Pages à partager</a>
   </nav>
   <div class="lang" role="group" aria-label="Langue / Language">
     <button type="button" data-lang="fr" aria-pressed="true">FR</button>
@@ -492,14 +535,19 @@ nav a:hover{background-size:100% 1px}
     <p class="lead">Ce que l'on sait, ce que l'on raconte, et ce que l'on a préféré taire.</p>
     <div class="epi">« Que Dieu garde ceux qui ne savent pas. »<small>Le vieux prêtre, dans son livre</small></div>
   </div>
-  <div class="shelf" role="navigation" aria-label="Rayon des textes">
-    <a class="spine s1" href="#cure">Le livre du curé <small>récit</small></a>
-    <a class="spine s2" href="#fol">Le feuillet du fol <small>trouvé</small></a>
-    <a class="spine s3" href="#colons">Les premiers colons <small>fragment</small></a>
-    <a class="spine s4" href="#terres">Les terres connues <small>carte</small></a>
-    <a class="spine s7" href="#bestiaire">Bestiaire des rumeurs <small>on dit</small></a>
-    <a class="spine s5" href="#chronologie">Chronologie <small>MXC-MCD</small></a>
-    <a class="spine s6" href="#galerie">Pages à partager <small>extraits</small></a>
+  <p class="shelf-hint"><span class="pointer" aria-hidden="true">☞</span> Cliquez sur un livre pour l'ouvrir.</p>
+  <div class="shelves" role="navigation" aria-label="Rayons de la bibliothèque">
+    <div class="row"><div class="plaque">Histoires</div><div class="shelf">
+      <a class="spine s1" href="#cure">Le livre du curé <small>récit</small></a>
+      <a class="spine s2" href="#fol">Le feuillet du fol <small>trouvé</small></a>
+      <a class="spine s3" href="#colons">Les premiers colons <small>fragment</small></a>
+    </div></div>
+    <div class="row"><div class="plaque">Carte, rumeurs et dates</div><div class="shelf">
+      <a class="spine s4" href="#terres">Les terres connues <small>carte</small></a>
+      <a class="spine s7" href="#bestiaire">Bestiaire des rumeurs <small>on dit</small></a>
+      <a class="spine s5" href="#chronologie">Chronologie <small>MXC-MCD</small></a>
+      <a class="spine s6" href="#galerie">Pages à partager <small>extraits</small></a>
+    </div></div>
   </div>
   <div class="intro-cols">
     <div class="card"><h3>Qui parle ici</h3><p>Des gens qui ne savent pas tout. Le prêtre dit « d'aucuns disent » quand il ne sait pas. Rien dans ces pages n'est la vérité entière, et c'est voulu.</p></div>
@@ -796,14 +844,19 @@ nav a:hover{background-size:100% 1px}
     <p class="lead">What is known, what is told, and what was left unsaid.</p>
     <div class="epi">“May God keep those who do not know.”<small>The old priest, in his book</small></div>
   </div>
-  <div class="shelf" role="navigation" aria-label="Shelf of texts">
-    <a class="spine s1" href="#cure">The priest's book <small>account</small></a>
-    <a class="spine s2" href="#fol">The fool's page <small>found</small></a>
-    <a class="spine s3" href="#colons">The first colonists <small>fragment</small></a>
-    <a class="spine s4" href="#terres">The known lands <small>map</small></a>
-    <a class="spine s7" href="#bestiaire">Bestiary of rumours <small>it is said</small></a>
-    <a class="spine s5" href="#chronologie">Timeline <small>MXC-MCD</small></a>
-    <a class="spine s6" href="#galerie">Pages to share <small>excerpts</small></a>
+  <p class="shelf-hint"><span class="pointer" aria-hidden="true">☞</span> Click a book to open it.</p>
+  <div class="shelves" role="navigation" aria-label="Shelves of the library">
+    <div class="row"><div class="plaque">Stories</div><div class="shelf">
+      <a class="spine s1" href="#cure">The priest's book <small>account</small></a>
+      <a class="spine s2" href="#fol">The fool's page <small>found</small></a>
+      <a class="spine s3" href="#colons">The first colonists <small>fragment</small></a>
+    </div></div>
+    <div class="row"><div class="plaque">Map, rumours and dates</div><div class="shelf">
+      <a class="spine s4" href="#terres">The known lands <small>map</small></a>
+      <a class="spine s7" href="#bestiaire">Bestiary of rumours <small>it is said</small></a>
+      <a class="spine s5" href="#chronologie">Timeline <small>MXC-MCD</small></a>
+      <a class="spine s6" href="#galerie">Pages to share <small>excerpts</small></a>
+    </div></div>
   </div>
   <div class="intro-cols">
     <div class="card"><h3>Who is speaking here</h3><p>People who do not know everything. The priest says “some say” when he does not know. Nothing on these pages is the whole truth, and that is on purpose.</p></div>
@@ -1009,6 +1062,7 @@ nav a:hover{background-size:100% 1px}
     brand:["Bibliothèque de Lastoria","Lastoria Library"],
     nav_cure:["Le livre du curé","The priest's book"],nav_fol:["Le feuillet du fol","The fool's page"],nav_colons:["Les premiers colons","The first colonists"],
     nav_terres:["Les terres","The lands"],nav_best:["Bestiaire des rumeurs","Bestiary of rumours"],nav_chrono:["Chronologie","Timeline"],nav_gal:["Pages à partager","Pages to share"],
+    cat_hist:["Histoires","Stories"],cat_map:["Carte","Map"],cat_best:["Bestiaire","Bestiary"],cat_chrono:["Chronologie","Timeline"],cat_share:["Pages à partager","Pages to share"],
     notebook:["Carnet","Notebook"],
     cure_hint:["Un livre qui se lit à deux pages. Les phrases soulignées en pointillés sont des rumeurs, les mots soulignés d'or sont des mots clés : cliquez pour les noter dans votre carnet.","A book read two pages at a time. Sentences underlined with dots are rumours, words underlined in gold are keywords: click to add them to your notebook."],
     cover_title:["Ce que j'ai vu d'Eterna","What I Saw of Eterna"],cover_sub:["écrit par un vieux prêtre, réfugié à Lastoria","written by an old priest, a refugee in Lastoria"],cover_hint:["Ouvrir le livre","Open the book"],
@@ -1316,7 +1370,7 @@ nav a:hover{background-size:100% 1px}
     if(!a||!a.closest('header,.shelf'))return;
     var h=a.getAttribute('href').slice(1);
     if(rooms.indexOf(h)<0)return;
-    e.preventDefault();
+    e.preventDefault();a.blur();
     if(h===curRoom||cineBusy)return;
     if(reduce){location.hash='#'+h;return}
     if(a.classList.contains('spine'))a.classList.add('pulled');
@@ -1328,11 +1382,17 @@ nav a:hover{background-size:100% 1px}
     },quick);
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cineBusy&&cine.classList.contains('on'))endCine()});
+  /* menu Histoires : s'ouvre au survol, au clavier et au toucher */
+  var ngEl=$('ng-hist'),ngBtn=$('ngb-hist');
+  ngBtn.addEventListener('click',function(e){e.stopPropagation();var o=!ngEl.classList.contains('open');ngEl.classList.toggle('open',o);ngBtn.setAttribute('aria-expanded',o?'true':'false')});
+  document.addEventListener('click',function(e){if(!e.target.closest('#ng-hist')){ngEl.classList.remove('open');ngBtn.setAttribute('aria-expanded','false')}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){ngEl.classList.remove('open');ngBtn.setAttribute('aria-expanded','false')}});
   /* Les livres du rayon : le titre et ce qu'ils contiennent s'affichent au survol */
   function spineTip(a){
     var c=CARD[a.getAttribute('href').slice(1)];if(!c)return;
-    tip.classList.remove('tutorial');tip.innerHTML='<b></b><span></span>';
+    tip.classList.remove('tutorial');tip.innerHTML='<b></b><span></span><i></i>';
     tip.querySelector('b').textContent=P(c.t);tip.querySelector('span').textContent=P(c.d);
+    tip.querySelector('i').textContent=L("Cliquez pour ouvrir ce livre.","Click to open this book.");
     tip.classList.add('on');
     var r=a.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
     tip.style.left=Math.max(8,Math.min(window.innerWidth-w-8,r.left+r.width/2-w/2))+'px';
@@ -1353,6 +1413,7 @@ nav a:hover{background-size:100% 1px}
     document.body.dataset.tone=COLD[h]?'cold':'warm';
     document.body.dataset.lantern=LANTERN[h]?'1':'0';
     document.querySelectorAll('nav a').forEach(function(a){if(a.dataset.r===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    var ng=$('ng-hist');ng.classList.toggle('cur',['cure','fol','colons'].indexOf(h)>=0);ng.classList.remove('open');$('ngb-hist').setAttribute('aria-expanded','false');
     if(h!=='accueil'&&!S.rooms[h]){S.rooms[h]=1;save();setTimeout(function(){toast(L("Une bougie s'allume : ","A candle is lit: ")+P(NAMES[h])+".")},cineBusy?2300:0)}
     if(h==='cure'){if(S.open&&!book.classList.contains('on')){openBook(true)}else{layout()}}
     hideTip();
