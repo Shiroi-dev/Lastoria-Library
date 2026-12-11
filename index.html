@@ -530,6 +530,10 @@ nav .ic{width:15px;height:15px;margin-right:6px;opacity:.8;vertical-align:-2px}
 .shelves{display:grid;gap:34px;margin-top:30px}
 .cat-h{display:flex;align-items:center;gap:10px;font-size:26px;color:var(--candle);margin:0 0 2px}
 .cat-h .ic{width:26px;height:26px}
+.cat-n{margin-left:auto;font-family:var(--body);font-size:15px;letter-spacing:.04em;color:var(--parch-dim);display:inline-flex;align-items:center;gap:8px}
+.cat-n.some{color:var(--candle)}
+.cat-n.some::before{content:"";width:9px;height:14px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(#fff3c8,#e3a84e 60%,transparent 72%);filter:drop-shadow(0 0 5px rgba(227,168,78,.9));animation:fl 1.7s ease-in-out infinite}
+nav a.new::after,.ng.new .ngb::after{width:8px!important;height:12px!important}
 .cat-d{margin:0 0 14px;color:var(--parch-dim);font-style:italic;font-size:17px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
 .tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 18px 16px;text-decoration:none;color:var(--parch);border:1px solid rgba(255,255,255,.1);border-top:3px solid #8a6a2c;border-radius:3px;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:transform .22s,box-shadow .22s,border-color .22s}
@@ -1220,6 +1224,12 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
     document.querySelectorAll('nav a[data-r]').forEach(function(a){if(!a.querySelector('.ic')&&ROOMICON[a.dataset.r])a.insertBefore(icon(ROOMICON[a.dataset.r]),a.firstChild)});
     var gb=$('ngb-hist');if(gb&&!gb.querySelector('.ic'))gb.insertBefore(icon('book'),gb.firstChild);
     document.querySelectorAll('[data-room],nav a[data-r]').forEach(function(e){var r=e.dataset.r||e.dataset.room;if(rooms.indexOf(r)<1)return;e.classList.toggle('new',!S.rooms[r]);var st=e.querySelector&&e.querySelector('.st');if(st)st.textContent=S.rooms[r]?L("Ouvert ✓","Opened ✓"):L("Pas encore ouvert","Not opened yet")});
+    document.querySelectorAll('.cat').forEach(function(c){
+      var n=c.querySelectorAll('.tile.new').length,h=c.querySelector('.cat-h'),s=h&&h.querySelector('.cat-n');
+      if(!h)return;if(!s){s=document.createElement('span');s.className='cat-n';h.appendChild(s)}
+      s.textContent=n?(n+L(n>1?' pas encore ouvertes':' pas encore ouverte',n>1?' not opened yet':' not opened yet')):L('tout est ouvert ✓','all opened ✓');
+      s.classList.toggle('some',n>0);
+    });
     $('ng-hist').classList.toggle('new',GROUPS[0].some(function(r){return !S.rooms[r]}));
     GROUPS.forEach(function(g){g.forEach(function(r){
       var sec=$('room-'+r);if(!sec)return;
