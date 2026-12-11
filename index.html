@@ -523,6 +523,39 @@ nav a:hover{background-size:100% 1px}
   .tl li{display:block}.tl li::before{left:-27px;top:9px}
   .tl .yr{text-align:left}.tl .yr small{display:inline;margin-left:8px;font-size:16px}.tl .yr .ago{display:inline;margin-left:8px}
 }
+/* accueil : couvertures cliquables rangees par categorie, avec icones */
+.ic{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
+.ic svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav .ic{width:15px;height:15px;margin-right:6px;opacity:.8;vertical-align:-2px}
+.shelves{display:grid;gap:34px;margin-top:30px}
+.cat-h{display:flex;align-items:center;gap:10px;font-size:26px;color:var(--candle);margin:0 0 2px}
+.cat-h .ic{width:26px;height:26px}
+.cat-d{margin:0 0 14px;color:var(--parch-dim);font-style:italic;font-size:17px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
+.tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 18px 16px;text-decoration:none;color:var(--parch);border:1px solid rgba(255,255,255,.1);border-top:3px solid #8a6a2c;border-radius:3px;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:transform .22s,box-shadow .22s,border-color .22s}
+.tile:hover,.tile:focus-visible{transform:translateY(-5px);box-shadow:0 16px 30px rgba(0,0,0,.6),0 0 22px rgba(227,168,78,.18);border-color:var(--candle);outline:none}
+.tile .ic{width:34px;height:34px;color:var(--candle);margin-bottom:4px}
+.tile b{font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.03em;line-height:1.15}
+.tile small{font-size:16px;line-height:1.4;color:rgba(220,207,174,.75)}
+.tile .st{margin-top:auto;padding-top:10px;font-size:14px;letter-spacing:.06em;color:var(--parch-dim);display:flex;align-items:center;gap:7px}
+.tile.new{border-color:rgba(227,168,78,.55)}
+.tile.new .st{color:var(--candle)}
+.t1{background:linear-gradient(#5b1f1b,#3a1311)}.t2{background:linear-gradient(#3b3a30,#24231d)}.t3{background:linear-gradient(#2c3a40,#182126)}.t4{background:linear-gradient(#4a3a1d,#2e2411)}
+.t5{background:linear-gradient(#2d2420,#1a1411)}.t6{background:linear-gradient(#3d2f45,#241b29)}.t7{background:linear-gradient(#3a1f1a,#1e0f0d)}.t8{background:linear-gradient(#3a3340,#1f1a26)}
+.new::after,.tile.new .st::before{content:"";display:inline-block;width:7px;height:11px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(#fff3c8,#e3a84e 60%,transparent 72%);filter:drop-shadow(0 0 4px rgba(227,168,78,.8));animation:fl 1.7s ease-in-out infinite}
+.tile.new::after,.ng.new::after{display:none}
+nav a.new::after{margin-left:6px;vertical-align:1px}
+.ngb.new::after{margin-left:2px}
+.ng.new .ngb::after{content:"";display:inline-block;width:6px;height:9px;margin-left:5px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(#fff3c8,#e3a84e 60%,transparent 72%);animation:fl 1.7s ease-in-out infinite}
+.nm a.new::after{margin-left:8px}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.subnav a{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;font-size:16px;color:var(--parch-dim);text-decoration:none;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);transition:border-color .2s,color .2s}
+.subnav a:hover{color:var(--parch);border-color:var(--candle)}
+.subnav a.cur{color:var(--ink-0);background:var(--candle);border-color:var(--candle)}
+.subnav a.cur .ic{color:var(--ink-0)}
+.subnav a.new::after{margin-left:2px}
+.subnav .home{border-style:dashed}
+.lb-x{position:fixed;top:14px;right:18px;z-index:30;width:46px;height:46px;border-radius:50%;font-size:22px;line-height:1;padding:0!important;background:#2a1d10!important;border:1px solid var(--candle)!important;color:var(--parch)!important}
 .copybtn{margin-top:18px;display:block}
 @media (max-width:520px){.snd:not(.on) .layers,.snd:not(.on) input{display:none}}
 @media (prefers-reduced-motion:reduce){.ember{display:none}.rum.tut,.kw.tut{animation:none;background-color:rgba(227,168,78,.2)}}
@@ -569,18 +602,18 @@ nav a:hover{background-size:100% 1px}
   </div>
   <p class="shelf-hint"><span class="pointer" aria-hidden="true">☞</span> Cliquez sur un livre pour l'ouvrir.</p>
   <div class="shelves" role="navigation" aria-label="Rayons de la bibliothèque">
-    <div class="row"><div class="plaque">Histoires</div><div class="shelf">
-      <a class="spine s1" href="#cure">Le livre du curé <small>récit</small></a>
-      <a class="spine s2" href="#fol">Le feuillet du fol <small>trouvé</small></a>
-      <a class="spine s3" href="#colons">Les premiers colons <small>fragment</small></a>
-      <a class="spine s8" href="#voix">Qui parle ? <small>les voix</small></a>
-    </div></div>
-    <div class="row"><div class="plaque">Carte, rumeurs et dates</div><div class="shelf">
-      <a class="spine s4" href="#terres">Les terres connues <small>carte</small></a>
-      <a class="spine s7" href="#bestiaire">Bestiaire des rumeurs <small>on dit</small></a>
-      <a class="spine s5" href="#chronologie">Chronologie <small>MXC-MCD</small></a>
-      <a class="spine s6" href="#galerie">Pages à partager <small>extraits</small></a>
-    </div></div>
+    <section class="cat"><h2 class="cat-h"><i class="ic" data-ic="book"></i>Histoires</h2><p class="cat-d">Ce que des gens ont écrit ou laissé : à lire dans l'ordre que vous voulez.</p><div class="tiles">
+      <a class="tile t1" href="#cure" data-room="cure"><i class="ic" data-ic="book"></i><b>Le livre du curé</b><small>Le récit d'un vieux prêtre : la cité, le siège, la Nuit, le refuge.</small><span class="st"></span></a>
+      <a class="tile t2" href="#fol" data-room="fol"><i class="ic" data-ic="page"></i><b>Le feuillet du fol</b><small>Un papier trouvé sous une dalle. À lire sans voix.</small><span class="st"></span></a>
+      <a class="tile t3" href="#colons" data-room="colons"><i class="ic" data-ic="pass"></i><b>Les premiers colons</b><small>Un fragment rongé, écrit par ceux qui ont passé le col.</small><span class="st"></span></a>
+      <a class="tile t8" href="#voix" data-room="voix"><i class="ic" data-ic="voice"></i><b>Qui parle ?</b><small>Les voix de la bibliothèque, et ce qu'on peut leur croire.</small><span class="st"></span></a>
+    </div></section>
+    <section class="cat"><h2 class="cat-h"><i class="ic" data-ic="map"></i>Carte, rumeurs et dates</h2><p class="cat-d">Ce qui se remplit à mesure que vous lisez et que vous notez.</p><div class="tiles">
+      <a class="tile t4" href="#terres" data-room="terres"><i class="ic" data-ic="map"></i><b>Les terres connues</b><small>La carte des royaumes. Elle se dessine avec vos lectures.</small><span class="st"></span></a>
+      <a class="tile t7" href="#bestiaire" data-room="bestiaire"><i class="ic" data-ic="eye"></i><b>Bestiaire des rumeurs</b><small>Neuf choses qu'on raconte, chacune sous un voile.</small><span class="st"></span></a>
+      <a class="tile t5" href="#chronologie" data-room="chronologie"><i class="ic" data-ic="hourglass"></i><b>Chronologie</b><small>Les dates, de MXC à MCD. Elles se révèlent chapitre par chapitre.</small><span class="st"></span></a>
+      <a class="tile t6" href="#galerie" data-room="galerie"><i class="ic" data-ic="scroll"></i><b>Pages à partager</b><small>Chaque chapitre sur une page de parchemin, à copier.</small><span class="st"></span></a>
+    </div></section>
   </div>
   <div class="intro-cols">
     <div class="card"><h3>Qui parle ici</h3><p>Des gens qui ne savent pas tout. Le prêtre dit « d'aucuns disent » quand il ne sait pas. Rien dans ces pages n'est la vérité entière, et c'est voulu.</p></div>
@@ -910,6 +943,7 @@ nav a:hover{background-size:100% 1px}
 </main>
 
 <div class="lightbox" id="lb" role="dialog" aria-modal="true">
+  <button id="lb-x" class="lb-x" type="button" aria-label="Fermer / Close">✕</button>
   <div class="bar"><button id="lb-prev" type="button" data-i="lb_prev">Précédente</button><button id="lb-next" type="button" data-i="lb_next">Suivante</button><button id="lb-copy" type="button" data-i="lb_copy">Copier le texte</button><button id="lb-close" type="button" data-i="lb_close">Fermer</button></div>
   <div id="lb-page" class="sharepage"></div>
 </div>
@@ -950,18 +984,18 @@ nav a:hover{background-size:100% 1px}
   </div>
   <p class="shelf-hint"><span class="pointer" aria-hidden="true">☞</span> Click a book to open it.</p>
   <div class="shelves" role="navigation" aria-label="Shelves of the library">
-    <div class="row"><div class="plaque">Stories</div><div class="shelf">
-      <a class="spine s1" href="#cure">The priest's book <small>account</small></a>
-      <a class="spine s2" href="#fol">The fool's page <small>found</small></a>
-      <a class="spine s3" href="#colons">The first colonists <small>fragment</small></a>
-      <a class="spine s8" href="#voix">Who speaks? <small>the voices</small></a>
-    </div></div>
-    <div class="row"><div class="plaque">Map, rumours and dates</div><div class="shelf">
-      <a class="spine s4" href="#terres">The known lands <small>map</small></a>
-      <a class="spine s7" href="#bestiaire">Bestiary of rumours <small>it is said</small></a>
-      <a class="spine s5" href="#chronologie">Timeline <small>MXC-MCD</small></a>
-      <a class="spine s6" href="#galerie">Pages to share <small>excerpts</small></a>
-    </div></div>
+    <section class="cat"><h2 class="cat-h"><i class="ic" data-ic="book"></i>Stories</h2><p class="cat-d">What people wrote or left behind: read them in any order.</p><div class="tiles">
+      <a class="tile t1" href="#cure" data-room="cure"><i class="ic" data-ic="book"></i><b>The priest's book</b><small>An old priest's account: the city, the siege, the Night, the refuge.</small><span class="st"></span></a>
+      <a class="tile t2" href="#fol" data-room="fol"><i class="ic" data-ic="page"></i><b>The fool's page</b><small>A paper found under a flagstone. To be read silently.</small><span class="st"></span></a>
+      <a class="tile t3" href="#colons" data-room="colons"><i class="ic" data-ic="pass"></i><b>The first colonists</b><small>A gnawed fragment, written by those who crossed the pass.</small><span class="st"></span></a>
+      <a class="tile t8" href="#voix" data-room="voix"><i class="ic" data-ic="voice"></i><b>Who speaks?</b><small>The voices of the library, and how far to trust them.</small><span class="st"></span></a>
+    </div></section>
+    <section class="cat"><h2 class="cat-h"><i class="ic" data-ic="map"></i>Map, rumours and dates</h2><p class="cat-d">What fills in as you read and take notes.</p><div class="tiles">
+      <a class="tile t4" href="#terres" data-room="terres"><i class="ic" data-ic="map"></i><b>The known lands</b><small>The map of the kingdoms. It is drawn by your reading.</small><span class="st"></span></a>
+      <a class="tile t7" href="#bestiaire" data-room="bestiaire"><i class="ic" data-ic="eye"></i><b>Bestiary of rumours</b><small>Nine things that are told, each beneath a veil.</small><span class="st"></span></a>
+      <a class="tile t5" href="#chronologie" data-room="chronologie"><i class="ic" data-ic="hourglass"></i><b>Timeline</b><small>The dates, from MXC to MCD, revealed chapter by chapter.</small><span class="st"></span></a>
+      <a class="tile t6" href="#galerie" data-room="galerie"><i class="ic" data-ic="scroll"></i><b>Pages to share</b><small>Each chapter on a leaf of parchment, to copy.</small><span class="st"></span></a>
+    </div></section>
   </div>
   <div class="intro-cols">
     <div class="card"><h3>Who is speaking here</h3><p>People who do not know everything. The priest says “some say” when he does not know. Nothing on these pages is the whole truth, and that is on purpose.</p></div>
@@ -1165,6 +1199,40 @@ nav a:hover{background-size:100% 1px}
   function $(id){return document.getElementById(id)}
   function count(o){return Object.keys(o).length}
   var refreshMap=null;
+  /* icones au trait, une seule definition pour tout le site */
+  var ICONS={
+    book:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5 M8 7h7',
+    page:'M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h5',
+    pass:'M3 20l6-11 4 6 3-4 5 9z',
+    voice:'M4 5h16v11H9l-5 4z M8 9h8 M8 12h5',
+    map:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14',
+    eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+    hourglass:'M6 3h12 M6 21h12 M7 3c0 5 5 6 5 9s-5 4-5 9 M17 3c0 5-5 6-5 9s5 4 5 9',
+    scroll:'M7 4h11a2 2 0 0 1 2 2v11a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-1h3 M7 4a3 3 0 0 0-3 3v9 M10 9h7 M10 13h7',
+    home:'M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6'
+  };
+  var ROOMICON={cure:'book',fol:'page',colons:'pass',voix:'voice',terres:'map',bestiaire:'eye',chronologie:'hourglass',galerie:'scroll'};
+  var GROUPS=[['cure','fol','colons','voix'],['terres','bestiaire','chronologie','galerie']];
+  function icon(n){var i=document.createElement('i');i.className='ic';i.dataset.ic=n;return i}
+  /* icones, marques "pas encore visite" (une petite flamme), barre de navigation propre a chaque salle */
+  function decorate(){
+    document.querySelectorAll('i.ic[data-ic]').forEach(function(i){if(!i.firstChild)i.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICONS[i.dataset.ic]+'"/></svg>'});
+    document.querySelectorAll('nav a[data-r]').forEach(function(a){if(!a.querySelector('.ic')&&ROOMICON[a.dataset.r])a.insertBefore(icon(ROOMICON[a.dataset.r]),a.firstChild)});
+    var gb=$('ngb-hist');if(gb&&!gb.querySelector('.ic'))gb.insertBefore(icon('book'),gb.firstChild);
+    document.querySelectorAll('[data-room],nav a[data-r]').forEach(function(e){var r=e.dataset.r||e.dataset.room;if(rooms.indexOf(r)<1)return;e.classList.toggle('new',!S.rooms[r]);var st=e.querySelector&&e.querySelector('.st');if(st)st.textContent=S.rooms[r]?L("Ouvert ✓","Opened ✓"):L("Pas encore ouvert","Not opened yet")});
+    $('ng-hist').classList.toggle('new',GROUPS[0].some(function(r){return !S.rooms[r]}));
+    GROUPS.forEach(function(g){g.forEach(function(r){
+      var sec=$('room-'+r);if(!sec)return;
+      var sn=sec.querySelector(':scope > .subnav');
+      if(sn&&sn.dataset.l===lang&&sn.dataset.v===JSON.stringify(S.rooms)){sn.querySelectorAll('a').forEach(function(a){a.classList.toggle('cur',a.dataset.r===r)});return}
+      if(sn)sn.remove();
+      sn=document.createElement('nav');sn.className='subnav';sn.dataset.l=lang;sn.dataset.v=JSON.stringify(S.rooms);sn.setAttribute('aria-label',L("Autres salles","Other rooms"));
+      var h=document.createElement('a');h.href='#accueil';h.className='home';h.appendChild(icon('home'));h.appendChild(document.createTextNode(L("Accueil","Home")));sn.appendChild(h);
+      g.forEach(function(x){var a=document.createElement('a');a.href='#'+x;a.dataset.r=x;if(x===r)a.className='cur';else if(!S.rooms[x])a.className='new';a.appendChild(icon(ROOMICON[x]));a.appendChild(document.createTextNode(P(NAMES[x])));sn.appendChild(a)});
+      sec.insertBefore(sn,sec.firstChild);
+      sn.querySelectorAll('i.ic').forEach(function(i){i.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICONS[i.dataset.ic]+'"/></svg>'});
+    })});
+  }
 
   /* Etat du lecteur, gardé dans ce navigateur seulement */
   var S={rooms:{},notes:{},kw:{},veils:{},flags:{},ach:{},spread:0,open:0,rank:0,tut:0,mapk:{},mapinit:0,maxc:-1,lang:'',snd:{vol:35,layers:{c:1,m:0,b:1}}};
@@ -1491,7 +1559,7 @@ nav a:hover{background-size:100% 1px}
   cine.addEventListener('click',function(){if(cineBusy&&cine.classList.contains('on'))endCine()});
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]');
-    if(!a||!a.closest('header,.shelf'))return;
+    if(!a||!a.closest('header,.shelf,.shelves,.subnav'))return;
     var h=a.getAttribute('href').slice(1);
     if(rooms.indexOf(h)<0)return;
     e.preventDefault();a.blur();
@@ -1539,6 +1607,7 @@ nav a:hover{background-size:100% 1px}
     document.querySelectorAll('nav a').forEach(function(a){if(a.dataset.r===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     var ng=$('ng-hist');ng.classList.toggle('cur',['cure','fol','colons','voix'].indexOf(h)>=0);ng.classList.remove('open');$('ngb-hist').setAttribute('aria-expanded','false');
     if(h!=='accueil'&&!S.rooms[h]){S.rooms[h]=1;save();setTimeout(function(){toast(L("Une bougie s'allume : ","A candle is lit: ")+P(NAMES[h])+".")},cineBusy?2300:0)}
+    decorate();
     if(h==='cure'){if(S.open&&!book.classList.contains('on')){openBook(true)}else{layout()}}
     hideTip();
     if(h!=='cure'){document.body.classList.remove('inbook');$('rdbar').style.width='0';clearTut()}
@@ -1669,6 +1738,7 @@ nav a:hover{background-size:100% 1px}
     if(rk>S.rank){if(!quiet&&S.rank>=0)setTimeout(function(){toast(L("Nouveau rang : ","New rank: ")+P(RANKS[rk][1]),'rank')},2200);S.rank=rk;save()}else if(rk<S.rank){S.rank=rk;save()}
     if(drawer.classList.contains('on'))renderDrawer();
     if(refreshMap)refreshMap(quiet);
+    decorate();
   }
   function openDrawer(){renderDrawer();drawer.classList.add('on');drawer.setAttribute('aria-hidden','false')}
   function closeDrawer(){drawer.classList.remove('on');drawer.setAttribute('aria-hidden','true')}
@@ -1718,6 +1788,8 @@ nav a:hover{background-size:100% 1px}
     lb.classList.add('on');lb.scrollTop=0;$('lb-close').focus();
   }
   $('lb-close').onclick=function(){lb.classList.remove('on')};
+  $('lb-x').onclick=function(){lb.classList.remove('on')};
+  lb.addEventListener('click',function(e){if(!e.target.closest('#lb-page,.bar,.lb-x'))lb.classList.remove('on')});
   $('lb-prev').onclick=function(){openImg(gi-1)};
   $('lb-next').onclick=function(){openImg(gi+1)};
   $('lb-copy').onclick=function(){
@@ -2048,7 +2120,7 @@ nav a:hover{background-size:100% 1px}
   });
 
   /* Changer de langue */
-  function enhance(){indexRumors();wrapKeywords();applyNotes();wireBeasts();buildGallery();if(refreshMap)refreshMap(true)}
+  function enhance(){indexRumors();wrapKeywords();applyNotes();wireBeasts();buildGallery();if(refreshMap)refreshMap(true);decorate()}
   function setLang(l,keepSpread){
     if(l===lang&&keepSpread)return;
     var ratio=total>1?want/(total-1):0;
