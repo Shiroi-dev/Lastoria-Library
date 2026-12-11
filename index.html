@@ -496,13 +496,33 @@ nav a:hover{background-size:100% 1px}
 .spine:hover,.spine:focus-visible{animation-play-state:paused}
 @keyframes peek{0%,90%,100%{translate:0 0}94%{translate:0 -9px}}
 /* pages du livre : écriture de 1400 */
-.pages h2,.pages h2:first-of-type{font-family:var(--black);font-weight:700;font-size:31px;text-align:center;color:#8c2d24;letter-spacing:.01em;text-transform:none;margin:1.1em 0 .5em}
+.pages h2,.pages h2:first-of-type{font-family:var(--display);font-weight:400;font-size:29px;text-align:center;color:#8c2d24;letter-spacing:.01em;text-transform:none;margin:1.1em 0 .5em}
 .pages h2::after{content:"❦";display:block;font-size:.5em;color:#9c6a14;margin-top:2px}
 .pages p{color:#2b1b0e;line-height:1.58}
-.pages h2 + p::first-letter,.pages h2:first-of-type + p::first-letter{font-family:var(--black);font-weight:700;font-size:3.9em;float:left;line-height:.8;padding:7px 9px 2px 5px;margin:2px 8px 0 0;color:#8c2d24;background:rgba(156,106,20,.14);border:1.5px solid #9c6a14;border-radius:2px}
+.pages h2 + p::first-letter,.pages h2:first-of-type + p::first-letter{font-family:var(--display);font-weight:400;font-size:3.7em;float:left;line-height:.8;padding:7px 9px 2px 5px;margin:2px 8px 0 0;color:#8c2d24;background:rgba(156,106,20,.14);border:1.5px solid #9c6a14;border-radius:2px}
 .pages h2 + p::first-line{font-variant:small-caps;letter-spacing:.05em}
 .pages p:not(h2 + p):not(.byline)::before{content:"¶\00a0";color:#8c2d24}
 .leaf::before{content:"";position:absolute;inset:12px;border:1px solid rgba(90,55,20,.38);box-shadow:inset 0 0 0 4px transparent,inset 0 0 0 5px rgba(90,55,20,.2);pointer-events:none}
+/* chronologie lisible : date a gauche, chiffres d'aujourd'hui en dessous, texte a droite */
+.tl{max-width:880px;padding:0;margin:22px 0 0}
+.tl::before{left:213px;top:10px;bottom:10px}
+.tl li{display:grid;grid-template-columns:190px 1fr;column-gap:46px;padding:0 0 30px}
+.tl li::before{left:207px;top:13px}
+.tl .yr{text-align:right;font-size:26px;line-height:1.15}
+.tl li.dark .yr{color:#d98a7e}
+.tl .yr small{display:block;margin:3px 0 0;font-size:18px;letter-spacing:.1em;color:var(--parch);opacity:.8}
+.tl .yr .ago{display:block;font-size:13px;font-style:normal;color:var(--parch-dim);opacity:.8;letter-spacing:.02em}
+.tl p{margin:0;padding-top:2px}
+.tl li.locked p{font-style:italic;color:var(--parch-dim)}
+.tl li.locked .yr{opacity:.45}
+.tl-key{margin:10px 0 0;color:var(--parch-dim);font-size:15px}
+.tl-key i{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--candle);margin:0 6px -1px 0}
+.tl-key i.d{border-color:var(--blood);margin-left:16px}
+@media (max-width:720px){
+  .tl{padding-left:30px}.tl::before{left:8px}
+  .tl li{display:block}.tl li::before{left:-27px;top:9px}
+  .tl .yr{text-align:left}.tl .yr small{display:inline;margin-left:8px;font-size:16px}.tl .yr .ago{display:inline;margin-left:8px}
+}
 .copybtn{margin-top:18px;display:block}
 @media (max-width:520px){.snd:not(.on) .layers,.snd:not(.on) input{display:none}}
 @media (prefers-reduced-motion:reduce){.ember{display:none}.rum.tut,.kw.tut{animation:none;background-color:rgba(227,168,78,.2)}}
@@ -863,7 +883,8 @@ nav a:hover{background-size:100% 1px}
 <!-- CHRONOLOGIE -->
 <section class="room" id="room-chronologie" aria-label="Chronologie" data-blk="chrono">
   <div class="title-block"><div class="kicker">Rayon VI, dates</div><h1>Chronologie</h1></div>
-  <p style="max-width:64ch;color:var(--parch-dim)">D'après le livre du curé. Les dates sont celles qu'il donne, en chiffres romains puis en chiffres d'aujourd'hui.</p>
+  <p style="max-width:64ch;color:var(--parch-dim)">D'après le livre du curé. Chaque date est écrite comme il la donne, en chiffres romains ; dessous, en petit, l'année d'aujourd'hui et le temps écoulé jusqu'en 1400, quand il écrit. Une date n'apparaît que lorsque vous avez lu le chapitre qui la donne.</p>
+  <p class="tl-key"><i></i>avant la Nuit<i class="d"></i>depuis la Nuit</p>
   <ol class="tl">
     <li><div class="yr">MXC<small>1090</small></div><p>Des gens viennent d'outre les monts, nombreux et las. Ils trouvent une plaine et une eau claire. La cité s'appelle Eterna.</p></li>
     <li><div class="yr">MCXC<small>1190</small></div><p>Les artisans apprennent à tenir les pierres claires, les gemmes. Lanternes qui ne brûlent pas, herses qui montent seules, tubes de verre.</p></li>
@@ -1053,7 +1074,8 @@ nav a:hover{background-size:100% 1px}
 </template>
 <template id="en-chrono">
   <div class="title-block"><div class="kicker">Shelf VI, dates</div><h1>Timeline</h1></div>
-  <p style="max-width:64ch;color:var(--parch-dim)">From the priest's book. The dates are the ones he gives, in Roman numerals and then in today's figures.</p>
+  <p style="max-width:64ch;color:var(--parch-dim)">From the priest's book. Each date is written as he gives it, in Roman numerals; beneath it, in small type, today's year and the time elapsed until 1400, when he writes. A date appears only once you have read the chapter that gives it.</p>
+  <p class="tl-key"><i></i>before the Night<i class="d"></i>since the Night</p>
   <ol class="tl">
     <li><div class="yr">MXC<small>1090</small></div><p>People come from beyond the mountains, many and weary. They find a plain and clear water. The city is called Eterna.</p></li>
     <li><div class="yr">MCXC<small>1190</small></div><p>The artisans learn to hold the clear stones, the gems. Lanterns that do not burn, portcullises that rise by themselves, glass tubes.</p></li>
@@ -1145,7 +1167,7 @@ nav a:hover{background-size:100% 1px}
   var refreshMap=null;
 
   /* Etat du lecteur, gardé dans ce navigateur seulement */
-  var S={rooms:{},notes:{},kw:{},veils:{},flags:{},ach:{},spread:0,open:0,rank:0,tut:0,mapk:{},mapinit:0,lang:'',snd:{vol:35,layers:{c:1,m:0,b:1}}};
+  var S={rooms:{},notes:{},kw:{},veils:{},flags:{},ach:{},spread:0,open:0,rank:0,tut:0,mapk:{},mapinit:0,maxc:-1,lang:'',snd:{vol:35,layers:{c:1,m:0,b:1}}};
   try{var raw=localStorage.getItem('lb.v1');if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object'){for(var k in S){if(o[k]!==undefined&&typeof o[k]===typeof S[k])S[k]=o[k]}}}}catch(e){}
   if(!S.snd||typeof S.snd!=='object')S.snd={};
   if(typeof S.snd.vol!=='number')S.snd.vol=35;
@@ -1370,6 +1392,7 @@ nav a:hover{background-size:100% 1px}
     prevB.disabled=cur<=0;nextB.disabled=cur>=total-1;
     var ci=0;heads.forEach(function(h,n){if(h.i<=cur)ci=n});if(heads.length)sel.selectedIndex=ci;
     S.spread=cur;hideTip();
+    if(heads.length&&ci>S.maxc){S.maxc=ci;if(refreshMap)refreshMap(true)}
     $('rdbar').style.width=(total>1?Math.round(cur/(total-1)*100):0)+'%';
     document.body.classList.add('inbook');
     tutor();
@@ -1781,7 +1804,28 @@ nav a:hover{background-size:100% 1px}
           if(!quiet&&S.mapinit)setTimeout(function(){toast(L("La carte s'enrichit : ","The map grows: ")+P(c.r),'ach')},1400)}
       });
       S.mapinit=1;
+      refreshTl();
     };
+    /* chronologie : une date n'apparait qu'une fois le chapitre qui la donne lu */
+    var TLC=[1,2,3,3,3,3,4,5,6,0];
+    var ROMC=['','I','II','III','IV','V','VI','VII'];
+    function refreshTl(){
+      var lis=document.querySelectorAll('#room-chronologie .tl li');
+      lis.forEach(function(li,i){
+        var need=TLC[i],ok=S.maxc>=need,yr=li.querySelector('.yr'),p=li.querySelector('p');
+        if(!yr||!p)return;
+        if(!li.dataset.r){li.dataset.r=yr.firstChild.textContent;li.dataset.a=yr.querySelector('small').textContent;li.dataset.t=p.textContent}
+        var st=ok?'1':'0';
+        if(li.dataset.st===st&&li.dataset.l===lang)return;
+        li.dataset.st=st;li.dataset.l=lang;
+        li.classList.toggle('locked',!ok);
+        yr.innerHTML='';
+        yr.appendChild(document.createTextNode(ok?li.dataset.r:'M · · ·'));
+        var sm=document.createElement('small');sm.textContent=ok?li.dataset.a:'????';yr.appendChild(sm);
+        if(ok){var y=parseInt(li.dataset.a,10);if(y&&1400-y>0){var em=document.createElement('em');em.className='ago';em.textContent=L('il y a '+(1400-y)+' ans',''+(1400-y)+' years before 1400');yr.appendChild(em)}}
+        p.textContent=ok?li.dataset.t:(need===0?L("Ouvrez le livre du curé.","Open the priest's book."):L("Pas encore lu. Lisez le chapitre "+ROMC[need]+" du livre du curé.","Not yet read. Read chapter "+ROMC[need]+" of the priest's book."));
+      });
+    }
     refreshMap(true);
   })();
 
