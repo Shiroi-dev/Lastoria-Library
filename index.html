@@ -56,7 +56,8 @@ main{max-width:1080px;margin:0 auto;padding:34px 20px 70px}
 .s1{height:250px;background:linear-gradient(#5b1f1b,#3a1311)}.s2{height:220px;background:linear-gradient(#3b3a30,#24231d)}
 .s3{height:235px;background:linear-gradient(#2c3a40,#182126)}.s4{height:210px;background:linear-gradient(#4a3a1d,#2e2411)}
 .s5{height:245px;background:linear-gradient(#2d2420,#1a1411)}.s6{height:225px;background:linear-gradient(#3d2f45,#241b29)}
-.s7{height:240px;background:linear-gradient(#3a1f1a,#1e0f0d)}
+.s7{height:240px;background:linear-gradient(#3a1f1a,#1e0f0d)}.s8{height:228px;background:linear-gradient(#3a3340,#1f1a26)}.s8{animation-delay:-5s}
+.trust{display:block;margin-top:8px;font-size:15px;color:var(--parch-dim);font-style:italic}.trust b{font-style:normal;color:var(--candle);letter-spacing:.2em;font-weight:400}
 .bst{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:22px}
 .beast{background:var(--ink-1);border:1px solid var(--line);border-top:3px solid var(--blood);border-radius:3px;padding:20px 22px}
 .beast h3{font-size:26px;color:var(--parch);margin:0 0 2px}
@@ -105,7 +106,10 @@ main{max-width:1080px;margin:0 auto;padding:34px 20px 70px}
 .frag::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--ink-0));pointer-events:none}
 
 /* Terres */
-.map-wrap{max-width:760px;margin:0 auto 10px}
+.map-wrap{max-width:980px;margin:0 auto 10px;box-shadow:0 18px 50px rgba(0,0,0,.7),0 0 0 1px #6d5532}
+.reg{pointer-events:all;cursor:help;transition:fill .25s}
+.reg:not([data-k="n"]){fill:rgba(0,0,0,0)}
+.reg:hover{fill:rgba(74,51,34,.11)!important}
 .map-wrap svg{width:100%;height:auto;display:block}
 .lands{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:20px}
 .cap{color:var(--parch-dim);font-size:15px;text-align:center;margin-top:8px}
@@ -512,6 +516,7 @@ nav a:hover{background-size:100% 1px}
         <a href="#cure" data-r="cure" data-i="nav_cure">Le livre du curé</a>
         <a href="#fol" data-r="fol" data-i="nav_fol">Le feuillet du fol</a>
         <a href="#colons" data-r="colons" data-i="nav_colons">Les premiers colons</a>
+        <a href="#voix" data-r="voix" data-i="nav_voix">Qui parle ?</a>
       </div>
     </div>
     <a href="#terres" data-r="terres" data-i="cat_map">Carte</a>
@@ -541,6 +546,7 @@ nav a:hover{background-size:100% 1px}
       <a class="spine s1" href="#cure">Le livre du curé <small>récit</small></a>
       <a class="spine s2" href="#fol">Le feuillet du fol <small>trouvé</small></a>
       <a class="spine s3" href="#colons">Les premiers colons <small>fragment</small></a>
+      <a class="spine s8" href="#voix">Qui parle ? <small>les voix</small></a>
     </div></div>
     <div class="row"><div class="plaque">Carte, rumeurs et dates</div><div class="shelf">
       <a class="spine s4" href="#terres">Les terres connues <small>carte</small></a>
@@ -552,8 +558,9 @@ nav a:hover{background-size:100% 1px}
   <div class="intro-cols">
     <div class="card"><h3>Qui parle ici</h3><p>Des gens qui ne savent pas tout. Le prêtre dit « d'aucuns disent » quand il ne sait pas. Rien dans ces pages n'est la vérité entière, et c'est voulu.</p></div>
     <div class="card"><h3>Où lire d'abord</h3><p>Le livre du curé donne le fil : la cité, le siège, la Nuit, le refuge. Le feuillet du fol se lit ensuite, et de préférence pas à voix haute.</p></div>
-    <div class="card"><h3>Votre carnet</h3><p>Notez les rumeurs et les mots clés du livre, levez les voiles du bestiaire, allumez les sept bougies. Le carnet garde le compte dans ce navigateur seulement. <button class="linkbtn" id="open-note2" type="button">Ouvrir le carnet</button></p></div>
-    <div class="card"><h3>Pour Discord</h3><p>La salle « Pages à partager » présente chaque chapitre du livre et le feuillet sur une page de parchemin, avec un bouton pour copier le texte et le coller où vous voulez.</p></div>
+    <div class="card"><h3>Votre carnet</h3><p>Notez les rumeurs et les mots clés du livre, levez les voiles du bestiaire, allumez les huit bougies. Le carnet garde le compte dans ce navigateur seulement. <button class="linkbtn" id="open-note2" type="button">Ouvrir le carnet</button></p></div>
+    <div class="card"><h3>Le petit jeu</h3><p>Dans le livre du curé, les phrases soulignées en pointillés sont des <b>rumeurs</b> et les mots soulignés d'or des <b>mots clés</b> : cliquez-les pour les noter. Chaque salle visitée allume une bougie au-dessus de la page, et le carnet vous donne un rang, d'abord Visiteur, puis Écuyer, Archiviste, et Gardien de la bibliothèque. Une dernière chose attend ceux qui notent tout.</p></div>
+    <div class="card"><h3>Pages à partager</h3><p>Chaque chapitre du livre et le feuillet du fol sont aussi présentés sur une page de parchemin, avec un bouton pour copier le texte et le faire lire à d'autres.</p></div>
   </div>
 </section>
 
@@ -679,6 +686,21 @@ nav a:hover{background-size:100% 1px}
   </div>
 </section>
 
+<!-- QUI PARLE -->
+<section class="room" id="room-voix" aria-label="Qui parle ?" data-blk="voix">
+  <div class="title-block"><div class="kicker">Rayon VIII, les voix</div><h1>Qui parle ?</h1></div>
+  <p style="max-width:64ch;color:var(--parch-dim)">Personne, dans cette bibliothèque, ne parle en sachant tout. Voici ceux qui prennent la parole, ce qu'ils ont pu voir, et ce qu'il faut leur demander avec prudence.</p>
+  <div class="lands">
+    <div class="card"><span class="tag warm">Témoin</span><h3>Le vieux prêtre</h3><p>Ancien diacre de la cathédrale d'Eterna, réfugié à Lastoria. Il écrit l'an MCD, cinquante ans après la Nuit, pour que de jeunes écuyers sachent quelque chose avant de partir. Il dit « d'aucuns disent » quand il ne sait pas, et demande pardon à Dieu s'il se trompe.<span class="trust">Fiabilité <b>●●●○</b> de bonne foi, mais vieux, et il n'a pas tout vu.</span></p></div>
+    <div class="card"><span class="tag cold">Trouvé</span><h3>Le fol</h3><p>Auteur inconnu d'un feuillet plié en quatre, trouvé sous une dalle dans une maison de la capitale. Il dit être sorti de là-bas. Sa main change de force à chaque ligne, et quelqu'un a écrit au dos de ne pas le lire à voix haute.<span class="trust">Fiabilité <b>●●○○</b> à lire doucement : on ne sait pas s'il ment, ni s'il invente.</span></p></div>
+    <div class="card"><span class="tag">Fragment</span><h3>Les premiers colons</h3><p>Une copie sur un seul feuillet, la moitié basse rongée. Des gens épuisés, qui ont passé le col et demandent qu'on n'en parle à personne. Ils rapportent aussi ce que leurs mères ont vu.<span class="trust">Fiabilité <b>●●○○</b> sincères, mais de seconde main et incomplets.</span></p></div>
+    <div class="card"><span class="tag warm">Seconde main</span><h3>Les marchands d'avant</h3><p>Ce que la carte sait des terres lointaines vient d'eux : « les marchands d'avant en parlaient ». Il n'en reste plus pour confirmer, ni pour démentir.<span class="trust">Fiabilité <b>●○○○</b> on les croit sur parole, faute de mieux.</span></p></div>
+    <div class="card"><span class="tag cold">Sans visage</span><h3>« On dit »</h3><p>La voix du bestiaire. Elle n'a vu aucune de ces bêtes et les décrit toutes, de maison en maison. Elle ne dit jamais que c'est vrai : elle dit que c'est dit.<span class="trust">Fiabilité <b>●○○○</b> la rumeur est un témoin qui n'était pas là.</span></p></div>
+    <div class="card"><span class="tag">Silence</span><h3>Ceux qu'on n'entend pas</h3><p>Le Dernier des Rois ne signe rien ici. La Reine ne s'est plus montrée depuis la Nuit. Les vieux laissés aux portes d'Eterna n'ont laissé aucun mot. Quand tant de gens se taisent, il vaut la peine de se demander pourquoi.</p></div>
+  </div>
+  <p class="cap" style="margin-top:26px">Les points sont une estimation de la Bibliothèque, pas un jugement du prêtre.</p>
+</section>
+
 <!-- TERRES -->
 <section class="room" id="room-terres" aria-label="Les terres connues">
   <div data-blk="terres_a">
@@ -686,43 +708,83 @@ nav a:hover{background-size:100% 1px}
     <p style="max-width:64ch;color:var(--parch-dim)">Le prêtre explique pourquoi personne ne quitte le royaume de Solarcande. Voici sa carte, telle qu'on la devine d'après ses mots. Elle est de seconde main : « les marchands d'avant en parlaient ».</p>
   </div>
   <div class="map-wrap">
-    <svg id="map-svg" viewBox="0 0 760 560" role="img">
+    <svg id="map-svg" viewBox="0 0 900 680" role="img">
       <defs>
-        <radialGradient id="glow"><stop offset="0" stop-color="#e3a84e" stop-opacity=".55"/><stop offset="1" stop-color="#e3a84e" stop-opacity="0"/></radialGradient>
-        <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="7"/></filter>
+        <filter id="rough" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3.2"/></filter>
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .2 0"/></filter>
+        <radialGradient id="vig" cx="50%" cy="48%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity=".55"/></radialGradient>
+        <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#4a3322" stroke-opacity=".5" stroke-width="1"/></pattern>
+        <pattern id="hatchl" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><line x1="0" y1="0" x2="0" y2="9" stroke="#4a3322" stroke-opacity=".16" stroke-width="1"/></pattern>
       </defs>
-      <rect x="6" y="6" width="748" height="548" fill="#17120d" stroke="#3a2d1f" stroke-width="2" filter="url(#rough)"/>
-      <g fill="none" stroke="#6b5636" stroke-width="1.5" filter="url(#rough)">
-        <path d="M250 150 L300 70 L345 120 L395 50 L450 125 L500 85 L535 150" stroke="#8aa3b3" stroke-width="2.2"/>
-        <path d="M60 220 q30 -20 60 0 t60 0 t60 0 M60 260 q30 -20 60 0 t60 0 t60 0 M60 300 q30 -20 60 0 t60 0 t60 0" stroke="#5f7d8c"/>
-        <path d="M560 200 l20 -40 l20 40 z M600 230 l20 -40 l20 40 z M650 190 l20 -40 l20 40 z M575 280 l20 -40 l20 40 z M630 300 l20 -40 l20 40 z" stroke="#4d6a3c"/>
-        <path d="M280 430 q40 -26 80 0 t80 0 M260 470 q40 -26 80 0 t80 0 M300 510 q40 -26 80 0 t80 0" stroke="#a37d3e"/>
+      <rect width="900" height="680" fill="#cdb88a"/>
+      <rect width="900" height="680" filter="url(#grain)"/>
+      <rect width="900" height="680" fill="url(#vig)"/>
+      <path d="M450 0 V680" stroke="#4a3322" stroke-opacity=".08" stroke-width="2"/>
+      <g fill="none" stroke="#4a3322" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">
+        <rect x="22" y="22" width="856" height="636" stroke-width="2.4"/>
+        <rect x="30" y="30" width="840" height="620" stroke-width="1" stroke-opacity=".6"/>
+        <!-- régions : frontières incertaines -->
+        <g class="regs" stroke-dasharray="9 7" stroke-width="1.6" stroke-opacity=".75">
+          <polygon class="reg" data-k="n" points="48,48 852,48 852,292 600,306 300,306 48,292" fill="url(#hatchl)"/>
+          <polygon class="reg" data-k="w" points="48,292 300,306 334,430 300,526 48,548"/>
+          <polygon class="reg" data-k="e" points="600,306 852,292 852,548 600,526 566,430"/>
+          <polygon class="reg" data-k="s" points="48,548 300,526 600,526 852,548 852,632 48,632" />
+          <circle class="reg" data-k="c" cx="450" cy="438" r="92" stroke-dasharray="3 6"/>
+        </g>
+        <!-- montagne -->
+        <polygon points="292,166 330,112 362,144 404,94 442,138 484,100 522,140 562,108 604,166" fill="url(#hatch)" stroke-width="2"/>
+        <path d="M292 166 H604" stroke-width="2"/>
+        <path d="M330 112 l10 16 M404 94 l12 20 M484 100 l10 18 M562 108 l8 16" stroke-width="1.2" stroke-opacity=".7"/>
+        <!-- Eterna, au pied de la montagne -->
+        <polygon points="450,190 498,212 498,258 450,280 402,258 402,212" fill="url(#hatchl)" stroke-width="2"/>
+        <polygon points="450,190 498,212 498,258 450,280 402,258 402,212" stroke-width="6" stroke-dasharray="5 5" stroke-opacity=".85"/>
+        <g stroke-width="1.6"><circle cx="450" cy="190" r="4"/><circle cx="498" cy="212" r="4"/><circle cx="498" cy="258" r="4"/><circle cx="450" cy="280" r="4"/><circle cx="402" cy="258" r="4"/><circle cx="402" cy="212" r="4"/></g>
+        <g stroke-width="1.8"><rect x="438" y="222" width="24" height="22"/><rect x="430" y="214" width="9" height="30"/><rect x="461" y="214" width="9" height="30"/><path d="M430 214 h9 M461 214 h9 M441 222 v-4 M447 222 v-4 M453 222 v-4 M458 222 v-4 M450 222 V204 l8 3 -8 3"/><rect x="447" y="234" width="6" height="10"/><path d="M420 246 H480"/></g>
+        <!-- Lastoria -->
+        <g stroke-width="1.8"><rect x="438" y="420" width="24" height="20"/><rect x="430" y="412" width="9" height="28"/><rect x="461" y="412" width="9" height="28"/><path d="M430 412 h9 M461 412 h9 M441 420 v-4 M447 420 v-4 M453 420 v-4 M458 420 v-4 M450 420 V404 l8 3 -8 3"/><rect x="447" y="430" width="6" height="10"/><path d="M420 441 H480"/></g>
+        <!-- routes -->
+        <g stroke-width="1.5" stroke-dasharray="3 6" stroke-opacity=".8">
+          <path d="M450 405 C440 360 462 320 450 284"/>
+          <path d="M432 440 C380 440 340 460 306 470"/>
+          <path d="M468 440 C520 440 560 460 594 470"/>
+          <path d="M450 452 C458 480 442 510 450 540"/>
+        </g>
+        <!-- rose des vents -->
+        <g transform="translate(808 112)" stroke-width="1.6"><circle r="24"/><circle r="3"/><path d="M0 -34 L5 -6 L0 -2 L-5 -6 Z M0 34 L5 6 L0 2 L-5 6 Z M-34 0 L-6 -5 L-2 0 L-6 5 Z M34 0 L6 -5 L2 0 L6 5 Z" fill="#4a3322" fill-opacity=".35"/></g>
+        <!-- vagues et pluie (ouest) -->
+        <g id="deco-w"></g>
+        <!-- forêts (est) -->
+        <g id="deco-e"></g>
+        <!-- dunes (sud) -->
+        <g id="deco-s"></g>
       </g>
-      <g font-family="IM Fell English SC, Georgia, serif" text-anchor="middle">
-        <text x="395" y="40" fill="#8aa3b3" font-size="22" data-i="m_mont">La Montagne</text>
-        <text x="395" y="150" fill="#8aa3b3" font-size="19" font-style="italic" data-i="m_et">Eterna, à son pied</text>
-        <text x="125" y="195" fill="#7f9bab" font-size="20" data-i="m_del">Le déluge</text>
-        <text x="125" y="345" fill="#7f9bab" font-size="15" font-style="italic" data-i="m_del2">nulle barque n'en est revenue</text>
-        <text x="620" y="130" fill="#7a9a60" font-size="20" data-i="m_for">Les forêts</text>
-        <text x="620" y="340" fill="#7a9a60" font-size="15" font-style="italic" data-i="m_for2">le jour n'y touche pas le sol</text>
-        <text x="370" y="410" fill="#c6974a" font-size="20" data-i="m_sand">Les sables</text>
-        <text x="370" y="545" fill="#c6974a" font-size="15" font-style="italic" data-i="m_sand2">sans eau, sans guide, rien ne revient</text>
-        <text x="380" y="305" fill="#e3a84e" font-size="22">Lastoria</text>
+      <g font-family="UnifrakturCook, IM Fell English SC, Georgia, serif" text-anchor="middle" fill="#3b2a1b">
+        <text x="450" y="78" font-size="36" data-i="m_sol">Royaume de Solarcande</text>
+        <text x="176" y="334" font-size="25" data-i="m_del">Royaume d'Aridane</text>
+        <text x="724" y="334" font-size="25" data-i="m_for">Royaume de Lucernie</text>
+        <text x="450" y="566" font-size="30" data-i="m_sand">Les sables</text>
+        <text x="450" y="476" font-size="24" data-i="m_las">Lastoria</text>
+        <text x="450" y="304" font-size="25" data-i="m_et0">Eterna</text>
       </g>
-      <circle cx="380" cy="280" r="60" fill="url(#glow)"/>
-      <circle cx="380" cy="280" r="7" fill="#e3a84e"/>
-      <g stroke="#3a2d1f" stroke-dasharray="4 6" fill="none"><path d="M380 270 L395 160"/><path d="M370 285 L190 270"/><path d="M390 285 L560 270"/><path d="M380 292 L380 395"/></g>
-      <text x="395" y="76" font-size="42" fill="#9a352e" text-anchor="middle" font-family="IM Fell English, serif">?</text>
-      <g fill="#a69774" font-family="IM Fell English SC, serif" font-size="14"><text x="40" y="40">N ↑</text></g>
+      <g font-family="IM Fell English, Georgia, serif" font-style="italic" text-anchor="middle" fill="#4a3322">
+        <text x="230" y="130" font-size="18" text-anchor="middle" data-i="m_mont">La Montagne</text>
+        <text x="450" y="322" font-size="16" data-i="m_et">Eterna, à son pied</text>
+        <text x="176" y="352" font-size="12.5" data-i="m_del2">le déluge · nulle barque n'en est revenue</text>
+        <text x="724" y="352" font-size="12.5" data-i="m_for2">les forêts · le jour n'y touche pas le sol</text>
+        <text x="450" y="586" font-size="14" data-i="m_sand2">sans eau, sans guide, rien ne revient</text>
+        <text x="450" y="494" font-size="15" data-i="m_las2">le refuge</text>
+        <text x="140" y="650" font-size="14" text-anchor="start" data-i="m_note">d'après les marchands d'avant</text>
+        <text x="808" y="152" font-size="16" data-i="m_n">N</text>
+      </g>
     </svg>
   </div>
   <div class="cap" data-i="map_cap">Un schéma : il situe les directions, pas les distances.</div>
   <div data-blk="terres_b">
   <div class="lands">
-    <div class="card"><span class="tag cold">Nord</span><h3>La montagne</h3><p>Eterna est à son pied. « La mort certaine, et l'inconnu au-delà. » Les premiers colons seraient venus d'outre ces monts, et ne disent pas ce qu'ils fuyaient.</p></div>
-    <div class="card"><span class="tag warm">Sud</span><h3>Les sables</h3><p>Une chaleur que nul ne traverse sans eau, sans guide et sans l'avoir appris. Ceux qui ont essayé sans préparation n'ont rien laissé.</p></div>
-    <div class="card"><span class="tag cold">Ouest</span><h3>Le déluge</h3><p>Une eau où le déluge ne cesse pas. Nulle barque n'en est revenue.</p></div>
-    <div class="card"><span class="tag">Est</span><h3>Les forêts</h3><p>« Des forêts, dit-on, où le jour ne descend pas jusqu'au sol. » On n'en sait que cette phrase.</p></div>
+    <div class="card"><span class="tag cold">Nord</span><h3>Solarcande, la montagne</h3><p>Eterna est à son pied. « La mort certaine, et l'inconnu au-delà. » Les premiers colons seraient venus d'outre ces monts, et ne disent pas ce qu'ils fuyaient.</p></div>
+    <div class="card"><span class="tag warm">Sud</span><h3>Mascarande, les sables</h3><p>Une chaleur que nul ne traverse sans eau, sans guide et sans l'avoir appris. Ceux qui ont essayé sans préparation n'ont rien laissé.</p></div>
+    <div class="card"><span class="tag cold">Ouest</span><h3>Aridane, le déluge</h3><p>Une eau où le déluge ne cesse pas. Nulle barque n'en est revenue.</p></div>
+    <div class="card"><span class="tag">Est</span><h3>Lucernie, les forêts</h3><p>« Des forêts, dit-on, où le jour ne descend pas jusqu'au sol. » On n'en sait que cette phrase.</p></div>
   </div>
   <h2 style="font-size:28px;margin:46px 0 4px;color:var(--candle)">Lieux</h2>
   <hr class="rule">
@@ -799,7 +861,7 @@ nav a:hover{background-size:100% 1px}
 <section class="room" id="room-galerie" aria-label="Pages à partager">
   <div data-blk="gal_a">
     <div class="title-block"><div class="kicker">Rayon VII, extraits</div><h1>Pages à partager</h1></div>
-    <p style="max-width:64ch;color:var(--parch-dim)">Chaque chapitre du livre du curé et le feuillet du fol, sur une page de parchemin. Cliquez une page pour la lire en grand, puis « Copier le texte » pour la coller sur Discord ou ailleurs.</p>
+    <p style="max-width:64ch;color:var(--parch-dim)">Chaque chapitre du livre du curé et le feuillet du fol, sur une page de parchemin. Cliquez une page pour la lire en grand, puis « Copier le texte » pour la garder ou la faire lire à d'autres.</p>
   </div>
   <div class="grid" id="gallery"></div>
 </section>
@@ -850,6 +912,7 @@ nav a:hover{background-size:100% 1px}
       <a class="spine s1" href="#cure">The priest's book <small>account</small></a>
       <a class="spine s2" href="#fol">The fool's page <small>found</small></a>
       <a class="spine s3" href="#colons">The first colonists <small>fragment</small></a>
+      <a class="spine s8" href="#voix">Who speaks? <small>the voices</small></a>
     </div></div>
     <div class="row"><div class="plaque">Map, rumours and dates</div><div class="shelf">
       <a class="spine s4" href="#terres">The known lands <small>map</small></a>
@@ -861,8 +924,9 @@ nav a:hover{background-size:100% 1px}
   <div class="intro-cols">
     <div class="card"><h3>Who is speaking here</h3><p>People who do not know everything. The priest says “some say” when he does not know. Nothing on these pages is the whole truth, and that is on purpose.</p></div>
     <div class="card"><h3>Where to read first</h3><p>The priest's book gives the thread: the city, the siege, the Night, the refuge. The fool's page comes next, and preferably not aloud.</p></div>
-    <div class="card"><h3>Your notebook</h3><p>Note the rumours and keywords of the book, lift the veils of the bestiary, light the seven candles. The notebook keeps count in this browser only. <button class="linkbtn" id="open-note2" type="button">Open the notebook</button></p></div>
-    <div class="card"><h3>To share</h3><p>The “Pages to share” room presents each chapter of the book and the fool's page on a leaf of parchment, with a button to copy the text and paste it anywhere.</p></div>
+    <div class="card"><h3>Your notebook</h3><p>Note the rumours and keywords of the book, lift the veils of the bestiary, light the eight candles. The notebook keeps count in this browser only. <button class="linkbtn" id="open-note2" type="button">Open the notebook</button></p></div>
+    <div class="card"><h3>The little game</h3><p>In the priest's book, phrases underlined with dots are <b>rumours</b> and words underlined in gold are <b>keywords</b>: click them to note them down. Each room you visit lights a candle above the page, and the notebook gives you a rank: Visitor first, then Squire, Archivist, and Keeper of the library. One last thing awaits those who note everything.</p></div>
+    <div class="card"><h3>Pages to share</h3><p>Each chapter of the book and the fool's page are also shown on a leaf of parchment, with a button to copy the text and let others read it.</p></div>
   </div>
 </template>
 <template id="en-cure_title"><div class="kicker">Shelf I, account</div><h1>What I Saw of Eterna</h1></template>
@@ -896,16 +960,29 @@ nav a:hover{background-size:100% 1px}
     <p class="gap">(the rest is illegible)</p>
   </div>
 </template>
+<template id="en-voix">
+  <div class="title-block"><div class="kicker">Shelf VIII, the voices</div><h1>Who speaks?</h1></div>
+  <p style="max-width:64ch;color:var(--parch-dim)">No one in this library speaks knowing everything. Here are those who take the word, what they could have seen, and what must be asked of them with caution.</p>
+  <div class="lands">
+    <div class="card"><span class="tag warm">Witness</span><h3>The old priest</h3><p>Former deacon of the cathedral of Eterna, a refugee in Lastoria. He writes in the year MCD, fifty years after the Night, so that young squires know something before they leave. He says “some say” when he does not know, and begs God's pardon if he is wrong.<span class="trust">Reliability <b>●●●○</b> in good faith, but old, and he did not see everything.</span></p></div>
+    <div class="card"><span class="tag cold">Found</span><h3>The fool</h3><p>Unknown author of a leaf folded in four, found under a flagstone in a house of the capital. He says he came out of there. His hand changes strength at every line, and someone wrote on the back not to read it aloud.<span class="trust">Reliability <b>●●○○</b> read it gently: we do not know if he lies, nor if he invents.</span></p></div>
+    <div class="card"><span class="tag">Fragment</span><h3>The first colonists</h3><p>A copy on a single leaf, its lower half gnawed away. Worn-out people who crossed the pass and ask that no one be told. They also report what their mothers saw.<span class="trust">Reliability <b>●●○○</b> sincere, but secondhand and incomplete.</span></p></div>
+    <div class="card"><span class="tag warm">Secondhand</span><h3>The merchants of before</h3><p>What the map knows of far lands comes from them: “the merchants of before spoke of it”. None remain to confirm, or to deny.<span class="trust">Reliability <b>●○○○</b> taken on their word, for lack of better.</span></p></div>
+    <div class="card"><span class="tag cold">Faceless</span><h3>“They say”</h3><p>The voice of the bestiary. It has seen none of these beasts and describes them all, from house to house. It never says it is true: it says it is said.<span class="trust">Reliability <b>●○○○</b> rumour is a witness who was not there.</span></p></div>
+    <div class="card"><span class="tag">Silence</span><h3>Those we do not hear</h3><p>The Last of Kings signs nothing here. The Queen has not shown herself since the Night. The old left at the gates of Eterna left no word. When so many fall silent, it is worth asking why.</p></div>
+  </div>
+  <p class="cap" style="margin-top:26px">The dots are the Library's estimate, not the priest's judgement.</p>
+</template>
 <template id="en-terres_a">
   <div class="title-block"><div class="kicker">Shelf IV, map</div><h1>The Known Lands</h1></div>
   <p style="max-width:64ch;color:var(--parch-dim)">The priest explains why no one leaves the kingdom of Solarcande. Here is his map, as it can be guessed from his words. It is secondhand: “the merchants of before spoke of it.”</p>
 </template>
 <template id="en-terres_b">
   <div class="lands">
-    <div class="card"><span class="tag cold">North</span><h3>The mountain</h3><p>Eterna lies at its foot. “Certain death, and the unknown beyond.” The first colonists are said to have come from beyond these mountains, and do not say what they were fleeing.</p></div>
-    <div class="card"><span class="tag warm">South</span><h3>The sands</h3><p>A heat that no one crosses without water, without a guide, and without having learned how. Those who tried unprepared left nothing behind.</p></div>
-    <div class="card"><span class="tag cold">West</span><h3>The deluge</h3><p>A water where the deluge never ceases. No boat has ever returned.</p></div>
-    <div class="card"><span class="tag">East</span><h3>The forests</h3><p>“Forests, it is said, where daylight does not reach the ground.” That sentence is all that is known.</p></div>
+    <div class="card"><span class="tag cold">North</span><h3>Solarcande, the mountain</h3><p>Eterna lies at its foot. “Certain death, and the unknown beyond.” The first colonists are said to have come from beyond these mountains, and do not say what they were fleeing.</p></div>
+    <div class="card"><span class="tag warm">South</span><h3>Mascarande, the sands</h3><p>A heat that no one crosses without water, without a guide, and without having learned how. Those who tried unprepared left nothing behind.</p></div>
+    <div class="card"><span class="tag cold">West</span><h3>Aridane, the deluge</h3><p>A water where the deluge never ceases. No boat has ever returned.</p></div>
+    <div class="card"><span class="tag">East</span><h3>Lucernie, the forests</h3><p>“Forests, it is said, where daylight does not reach the ground.” That sentence is all that is known.</p></div>
   </div>
   <h2 style="font-size:28px;margin:46px 0 4px;color:var(--candle)">Places</h2>
   <hr class="rule">
@@ -971,7 +1048,7 @@ nav a:hover{background-size:100% 1px}
 </template>
 <template id="en-gal_a">
   <div class="title-block"><div class="kicker">Shelf VII, excerpts</div><h1>Pages to Share</h1></div>
-  <p style="max-width:64ch;color:var(--parch-dim)">Each chapter of the priest's book and the fool's page, on a leaf of parchment. Click a page to read it large, then “Copy the text” to paste it on Discord or anywhere else.</p>
+  <p style="max-width:64ch;color:var(--parch-dim)">Each chapter of the priest's book and the fool's page, on a leaf of parchment. Click a page to read it large, then “Copy the text” to keep it or let others read it.</p>
 </template>
 <template id="en-cure">
 <p class="byline"><i>Written by an old priest, a former deacon of the cathedral of Eterna, a refugee in Lastoria, in the year of grace MCD</i></p>
@@ -1034,10 +1111,10 @@ nav a:hover{background-size:100% 1px}
 
 <script>
 (function(){
-  var rooms=['accueil','cure','fol','colons','terres','bestiaire','chronologie','galerie'];
-  var CANDLES=['cure','fol','colons','terres','bestiaire','chronologie','galerie'];
+  var rooms=['accueil','cure','fol','colons','voix','terres','bestiaire','chronologie','galerie'];
+  var CANDLES=['cure','fol','colons','voix','terres','bestiaire','chronologie','galerie'];
   var NAMES={
-    cure:["Le livre du curé","The priest's book"],fol:["Le feuillet du fol","The fool's page"],colons:["Les premiers colons","The first colonists"],
+    cure:["Le livre du curé","The priest's book"],fol:["Le feuillet du fol","The fool's page"],colons:["Les premiers colons","The first colonists"],voix:["Qui parle ?","Who speaks?"],
     terres:["Les terres","The lands"],bestiaire:["Le bestiaire","The bestiary"],chronologie:["La chronologie","The timeline"],galerie:["Les pages à partager","The pages to share"]
   };
   var COLD={fol:1,bestiaire:1};
@@ -1060,7 +1137,7 @@ nav a:hover{background-size:100% 1px}
   function P(pair){return pair[lang==='en'?1:0]}
   var UI={
     brand:["Bibliothèque de Lastoria","Lastoria Library"],
-    nav_cure:["Le livre du curé","The priest's book"],nav_fol:["Le feuillet du fol","The fool's page"],nav_colons:["Les premiers colons","The first colonists"],
+    nav_cure:["Le livre du curé","The priest's book"],nav_fol:["Le feuillet du fol","The fool's page"],nav_colons:["Les premiers colons","The first colonists"],nav_voix:["Qui parle ?","Who speaks?"],
     nav_terres:["Les terres","The lands"],nav_best:["Bestiaire des rumeurs","Bestiary of rumours"],nav_chrono:["Chronologie","Timeline"],nav_gal:["Pages à partager","Pages to share"],
     cat_hist:["Histoires","Stories"],cat_map:["Carte","Map"],cat_best:["Bestiaire","Bestiary"],cat_chrono:["Chronologie","Timeline"],cat_share:["Pages à partager","Pages to share"],
     notebook:["Carnet","Notebook"],
@@ -1069,8 +1146,8 @@ nav a:hover{background-size:100% 1px}
     prev:["← Page précédente","← Previous page"],next:["Page suivante →","Next page →"],close_book:["Fermer le livre","Close the book"],
     voice:["Lire à voix haute","Read aloud"],veil_all:["Tout dévoiler","Unveil all"],
     lb_prev:["Précédente","Previous"],lb_next:["Suivante","Next"],lb_close:["Fermer","Close"],
-    m_mont:["La Montagne","The Mountain"],m_et:["Eterna, à son pied","Eterna, at its foot"],m_del:["Le déluge","The deluge"],m_del2:["nulle barque n'en est revenue","no boat has ever returned"],
-    m_for:["Les forêts","The forests"],m_for2:["le jour n'y touche pas le sol","daylight does not reach the ground"],m_sand:["Les sables","The sands"],m_sand2:["sans eau, sans guide, rien ne revient","without water, without a guide, nothing returns"],
+    m_mont:["La Montagne","The Mountain"],m_et:["au pied de la montagne","at the foot of the mountain"],m_et0:["Eterna","Eterna"],m_sol:["Royaume de Solarcande","Kingdom of Solarcande"],m_las:["Lastoria","Lastoria"],m_las2:["le refuge","the refuge"],m_n:["N","N"],m_note:["frontières incertaines, d'après les marchands d'avant","uncertain borders, after the merchants of before"],m_del:["Royaume d'Aridane","Kingdom of Aridane"],m_del2:["le déluge · nulle barque n'en est revenue","the deluge · no boat has ever returned"],
+    m_for:["Royaume de Lucernie","Kingdom of Lucernie"],m_for2:["les forêts · le jour n'y touche pas le sol","the forests · daylight does not reach the ground"],m_sand:["Royaume de Mascarande","Kingdom of Mascarande"],m_sand2:["les sables · sans eau, sans guide, rien ne revient","the sands · without water, without a guide, nothing returns"],
     map_cap:["Un schéma : il situe les directions, pas les distances.","A sketch: it shows directions, not distances."],
     about:["À propos","About"],lb_copy:["Copier le texte","Copy the text"],
     footer:["Last Squires · Bibliothèque de Lastoria · Textes de fiction, œuvre de Shiroi. Rien ici n'est la vérité entière.","Last Squires · Lastoria Library · Works of fiction by Shiroi. Nothing here is the whole truth."]
@@ -1287,7 +1364,7 @@ nav a:hover{background-size:100% 1px}
     setTimeout(function(){flipper.className='flipper';flipping=false},720);
   }
   function openBook(instant){
-    cover.classList.add('opening');
+    cover.classList.add('opening');if(!instant)bookThud(true);
     var finish=function(){
       cover.style.display='none';book.classList.add('on');S.open=1;save();
       want=S.spread||0;layout();
@@ -1296,7 +1373,7 @@ nav a:hover{background-size:100% 1px}
     if(instant){finish()}else{setTimeout(finish,820)}
   }
   cover.addEventListener('click',function(){openBook(false)});
-  $('close-book').addEventListener('click',function(){book.classList.remove('on');cover.style.display='';cover.classList.remove('opening');S.open=0;save();document.body.classList.remove('inbook');$('rdbar').style.width='0';clearTut()});
+  $('close-book').addEventListener('click',function(){bookThud(false);book.classList.remove('on');cover.style.display='';cover.classList.remove('opening');S.open=0;save();document.body.classList.remove('inbook');$('rdbar').style.width='0';clearTut()});
   prevB.addEventListener('click',function(){go(want-1)});
   nextB.addEventListener('click',function(){go(want+1)});
   sel.addEventListener('change',function(){go(parseInt(sel.value,10)||0)});
@@ -1316,6 +1393,7 @@ nav a:hover{background-size:100% 1px}
     cure:{t:["Ce que j'ai vu d'Eterna","What I Saw of Eterna"],k:["Rayon I · récit","Shelf I · account"],e:["« Ce que j'ai vu, je l'écris, quand je m'en souviens. »","“What I saw, I write down, when I remember it.”"],d:["Le récit d'un vieux prêtre : la cité, le siège, la Nuit, le refuge.","An old priest's account: the city, the siege, the Night, the refuge."]},
     fol:{t:["Le feuillet du fol","The Fool's Page"],k:["Rayon II · document trouvé","Shelf II · a found document"],e:["« Ne le lisez pas à voix haute. »","“Do not read it aloud.”"],d:["Un feuillet trouvé sous une dalle. À lire sans voix.","A page found beneath a flagstone. To be read silently."]},
     colons:{t:["Le récit des premiers colons","The Account of the First Colonists"],k:["Rayon III · fragment","Shelf III · fragment"],e:["« Que celui qui lira ceci ne cherche pas le col. »","“Let whoever reads this not look for the pass.”"],d:["Un seul feuillet, la moitié basse rongée.","A single leaf, its lower half gnawed away."]},
+    voix:{t:["Qui parle ?","Who Speaks?"],k:["Rayon VIII · les voix","Shelf VIII · the voices"],e:["« D'aucuns disent. »","“Some say.”"],d:["Les voix de la bibliothèque, et ce qu'on peut leur croire.","The voices of the library, and how far to trust them."]},
     terres:{t:["Les terres connues","The Known Lands"],k:["Rayon IV · carte","Shelf IV · map"],e:["« Les marchands d'avant en parlaient. »","“The merchants of before spoke of it.”"],d:["Une carte à demi devinée, de seconde main.","A half-guessed map, secondhand."]},
     bestiaire:{t:["Bestiaire des rumeurs","Bestiary of Rumours"],k:["Rayon V · ce qu'on raconte","Shelf V · what is told"],e:["« Je ne dis pas que c'est vrai. Je dis que c'est dit. »","“I do not say it is true. I say it is said.”"],d:["Neuf rumeurs, chacune sous un voile.","Nine rumours, each beneath a veil."]},
     chronologie:{t:["Chronologie","Timeline"],k:["Rayon VI · dates","Shelf VI · dates"],e:["« Voilà cinquante ans. Je ne suis jamais retourné. »","“That was fifty years ago. I have never gone back.”"],d:["De MXC à MCD, d'après le curé.","From MXC to MCD, after the priest."]},
@@ -1413,7 +1491,7 @@ nav a:hover{background-size:100% 1px}
     document.body.dataset.tone=COLD[h]?'cold':'warm';
     document.body.dataset.lantern=LANTERN[h]?'1':'0';
     document.querySelectorAll('nav a').forEach(function(a){if(a.dataset.r===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-    var ng=$('ng-hist');ng.classList.toggle('cur',['cure','fol','colons'].indexOf(h)>=0);ng.classList.remove('open');$('ngb-hist').setAttribute('aria-expanded','false');
+    var ng=$('ng-hist');ng.classList.toggle('cur',['cure','fol','colons','voix'].indexOf(h)>=0);ng.classList.remove('open');$('ngb-hist').setAttribute('aria-expanded','false');
     if(h!=='accueil'&&!S.rooms[h]){S.rooms[h]=1;save();setTimeout(function(){toast(L("Une bougie s'allume : ","A candle is lit: ")+P(NAMES[h])+".")},cineBusy?2300:0)}
     if(h==='cure'){if(S.open&&!book.classList.contains('on')){openBook(true)}else{layout()}}
     hideTip();
@@ -1464,7 +1542,7 @@ nav a:hover{background-size:100% 1px}
   /* Succès, rang, bougies, carnet */
   var ACH=[
     {id:'a1',t:["Première bougie","First candle"],d:["Entrer dans une salle de la bibliothèque.","Enter a room of the library."],ok:function(){return count(S.rooms)>=1}},
-    {id:'a2',t:["Les sept bougies","The seven candles"],d:["Visiter les sept salles.","Visit all seven rooms."],ok:function(){return count(S.rooms)>=CANDLES.length}},
+    {id:'a2',t:["Les huit bougies","The eight candles"],d:["Visiter les huit salles.","Visit all eight rooms."],ok:function(){return count(S.rooms)>=CANDLES.length}},
     {id:'a3',t:["Jusqu'à la dernière page","To the last page"],d:["Arriver à la fin du livre du curé.","Reach the end of the priest's book."],ok:function(){return !!S.flags.end}},
     {id:'a4',t:["Oreille fine","Keen ear"],d:["Noter cinq rumeurs dans le livre du curé.","Note five rumours in the priest's book."],ok:function(){return count(S.notes)>=5}},
     {id:'a5',t:["Mémoire des rumeurs","Memory of rumours"],d:["Noter toutes les rumeurs du livre du curé.","Note every rumour in the priest's book."],ok:function(){return rumTotal>0&&count(S.notes)>=rumTotal}},
@@ -1600,6 +1678,44 @@ nav a:hover{background-size:100% 1px}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,ko)}else ko();
   };
 
+  /* Carte : décor tracé à l'encre (vagues, pluie, arbres, dunes), toujours le même */
+  (function(){
+    var seed=11;function rnd(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296}
+    var NS='http://www.w3.org/2000/svg';
+    function path(g,d,w,op){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('stroke-width',w||1.4);if(op)p.setAttribute('stroke-opacity',op);g.appendChild(p)}
+    var gw=$('deco-w'),ge=$('deco-e'),gs=$('deco-s'),i,x,y;
+    for(i=0;i<22;i++){x=70+rnd()*200;y=370+rnd()*40;path(gw,'M'+x.toFixed(0)+' '+y.toFixed(0)+' l-5 13',1.1,.7)}
+    for(var r=0;r<5;r++){y=428+r*20;var d='M'+(66+(r%2)*10)+' '+y;for(var k=0;k<5;k++)d+=' q10 -11 20 0 t20 0';path(gw,d,1.5,.8-r*.06)}
+    for(i=0;i<30;i++){x=610+rnd()*226;y=382+rnd()*130;
+      if(Math.hypot(x-450,y-438)<100)continue;
+      var s=.8+rnd()*.5;
+      path(ge,'M'+x.toFixed(0)+' '+(y-16*s).toFixed(0)+' l'+(-7*s).toFixed(1)+' '+(15*s).toFixed(1)+' h'+(14*s).toFixed(1)+' z M'+x.toFixed(0)+' '+(y-6*s).toFixed(0)+' l'+(-9*s).toFixed(1)+' '+(14*s).toFixed(1)+' h'+(18*s).toFixed(1)+' z M'+x.toFixed(0)+' '+(y+8*s).toFixed(0)+' v'+(6*s).toFixed(1),1.3,.85)}
+    for(i=0;i<26;i++){x=70+rnd()*720;y=598+rnd()*22;var w=26+rnd()*26;
+      path(gs,'M'+x.toFixed(0)+' '+y.toFixed(0)+' q'+(w/2).toFixed(0)+' -12 '+w.toFixed(0)+' 0 M'+(x+4).toFixed(0)+' '+(y+5).toFixed(0)+' q'+(w/2-4).toFixed(0)+' -6 '+(w-8).toFixed(0)+' 0',1.2,.7)}
+    /* survol des régions : une phrase tirée du livre */
+    var MT={
+      n:[["Royaume de Solarcande, la montagne","Eterna est à son pied. « La mort certaine, et l'inconnu au-delà. »"],["Kingdom of Solarcande","Eterna lies at its foot. “Certain death, and the unknown beyond.”"]],
+      w:[["Royaume d'Aridane, le déluge","Une eau où le déluge ne cesse pas. Nulle barque n'en est revenue."],["Kingdom of Aridane, the deluge","A water where the deluge never ceases. No boat has ever returned."]],
+      e:[["Royaume de Lucernie, les forêts","« Des forêts, dit-on, où le jour ne descend pas jusqu'au sol. »"],["Kingdom of Lucernie, the forests","“Forests, it is said, where daylight does not reach the ground.”"]],
+      s:[["Royaume de Mascarande, les sables","Une chaleur que nul ne traverse sans eau, sans guide et sans l'avoir appris."],["Kingdom of Mascarande, the sands","A heat that no one crosses without water, without a guide, and without having learned how."]],
+      c:[["Lastoria","Le refuge : un château délabré autour du Dernier des Rois."],["Lastoria","The refuge: a ruined castle around the Last of Kings."]]
+    };
+    var tipEl=$('kwtip');
+    function show2(e){
+      var k=e.target.getAttribute&&e.target.getAttribute('data-k');if(!k||!MT[k])return;
+      var t=MT[k][lang==='en'?1:0];
+      tipEl.classList.remove('tutorial');tipEl.innerHTML='<b></b><span></span>';
+      tipEl.querySelector('b').textContent=t[0];tipEl.querySelector('span').textContent=t[1];
+      tipEl.classList.add('on');
+      var w2=tipEl.offsetWidth,h2=tipEl.offsetHeight;
+      tipEl.style.left=Math.max(8,Math.min(window.innerWidth-w2-8,e.clientX-w2/2))+'px';
+      tipEl.style.top=Math.max(64,e.clientY-h2-18)+'px';
+    }
+    var msv=$('map-svg');
+    msv.addEventListener('mousemove',function(e){if(e.target.classList&&e.target.classList.contains('reg'))show2(e);else tipEl.classList.remove('on')});
+    msv.addEventListener('mouseleave',function(){tipEl.classList.remove('on')});
+  })();
+
   /* Lanterne : la lumière suit la souris sur les salles sombres */
   if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
     var root=document.documentElement;
@@ -1690,13 +1806,37 @@ nav a:hover{background-size:100% 1px}
       bellLoop(false);
     },(first?SND.bellFirstS:SND.bellMinS+Math.random()*(SND.bellMaxS-SND.bellMinS))*1000);
   }
+  /* tourner une page : un souffle d'air qui monte (le papier se leve), un froissement vif au milieu,
+     puis un dernier frottement quand la page retombe. Bruit filtre, rien d'enregistre. */
   function paper(){
     if(!snd.on||!snd.ctx)return;
-    var c=snd.ctx,t=c.currentTime,src=c.createBufferSource();src.buffer=snd.white;
-    var f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=2600;f.Q.value=0.5;
-    var g=c.createGain();
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(SND.paperGain,t+0.04);g.gain.linearRampToValueAtTime(SND.paperGain*0.35,t+0.12);g.gain.linearRampToValueAtTime(SND.paperGain*0.8,t+0.2);g.gain.exponentialRampToValueAtTime(0.0001,t+0.4);
-    src.connect(f);f.connect(g);g.connect(snd.master);src.start(t,Math.random()*1.2,0.45);
+    var c=snd.ctx,t=c.currentTime,G=SND.paperGain;
+    function burst(start,dur,freq,q,gain,type){
+      var s=c.createBufferSource();s.buffer=snd.white;
+      var f=c.createBiquadFilter();f.type=type||'bandpass';f.frequency.value=freq;f.Q.value=q;
+      var g=c.createGain();
+      g.gain.setValueAtTime(0,t+start);g.gain.linearRampToValueAtTime(gain,t+start+dur*0.35);g.gain.exponentialRampToValueAtTime(0.0001,t+start+dur);
+      s.connect(f);f.connect(g);g.connect(snd.master);s.start(t+start,Math.random()*1.2,dur+0.05);
+    }
+    burst(0,0.2,900,0.7,G*0.7,'lowpass');            /* le souffle */
+    burst(0.05,0.1,3200,1.4,G*1.0);                  /* le froissement */
+    burst(0.14,0.07,4300,2,G*0.6);
+    burst(0.3,0.16,2200,0.8,G*0.55);                 /* la page retombe */
+  }
+  /* ouvrir ou fermer la couverture : un coup sourd de cuir et de carton, un craquement de reliure */
+  function bookThud(open){
+    if(!snd.on||!snd.ctx)return;
+    var c=snd.ctx,t=c.currentTime;
+    var o=c.createOscillator(),og=c.createGain();o.type='sine';
+    o.frequency.setValueAtTime(open?95:80,t);o.frequency.exponentialRampToValueAtTime(42,t+0.22);
+    og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(0.16,t+0.015);og.gain.exponentialRampToValueAtTime(0.0001,t+0.34);
+    o.connect(og);og.connect(snd.master);o.start(t);o.stop(t+0.4);
+    var s=c.createBufferSource();s.buffer=snd.white;
+    var f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=open?1500:1100;f.Q.value=3;
+    var g=c.createGain();g.gain.setValueAtTime(0,t);
+    for(var i=0;i<(open?4:2);i++){g.gain.linearRampToValueAtTime(0.05,t+0.02+i*0.09);g.gain.linearRampToValueAtTime(0.004,t+0.07+i*0.09)}
+    g.gain.linearRampToValueAtTime(0,t+0.5);
+    s.connect(f);f.connect(g);g.connect(snd.master);s.start(t,Math.random()*1.2,0.55);
   }
   /* plume sur le papier : quelques grattements courts quand on note quelque chose */
   function scratch(){
