@@ -559,6 +559,9 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
 .subnav a.cur .ic{color:var(--ink-0)}
 .subnav a.new::after{margin-left:2px}
 .subnav .home{border-style:dashed}
+.reset-row{margin:40px 0 10px;text-align:center}
+.reset-btn{font:inherit;font-size:15px;background:none;color:var(--parch-dim);border:1px dashed var(--line);padding:7px 16px;border-radius:3px;cursor:pointer}
+.reset-btn:hover{color:var(--parch);border-color:#a5483c}
 .lb-x{position:fixed;top:14px;right:18px;z-index:30;width:46px;height:46px;border-radius:50%;font-size:22px;line-height:1;padding:0!important;background:#2a1d10!important;border:1px solid var(--candle)!important;color:var(--parch)!important}
 .copybtn{margin-top:18px;display:block}
 @media (max-width:520px){.snd:not(.on) .layers,.snd:not(.on) input{display:none}}
@@ -626,6 +629,7 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
     <div class="card"><h3>Le petit jeu</h3><p>Dans le livre du curé, les phrases soulignées en pointillés sont des <b>rumeurs</b> et les mots soulignés d'or des <b>mots clés</b> : cliquez-les pour les noter. Chaque salle visitée allume une bougie au-dessus de la page, et le carnet vous donne un rang, d'abord Visiteur, puis Écuyer, Archiviste, et Gardien de la bibliothèque. Une dernière chose attend ceux qui notent tout.</p></div>
     <div class="card"><h3>Pages à partager</h3><p>Chaque chapitre du livre et le feuillet du fol sont aussi présentés sur une page de parchemin, avec un bouton pour copier le texte et le faire lire à d'autres.</p></div>
   </div>
+  <p class="reset-row"><button class="reset-btn" type="button">Tout remettre à zéro (carnet, bougies, carte, chronologie)</button></p>
 </section>
 
 <!-- LIVRE DU CURE -->
@@ -1008,6 +1012,7 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
     <div class="card"><h3>The little game</h3><p>In the priest's book, phrases underlined with dots are <b>rumours</b> and words underlined in gold are <b>keywords</b>: click them to note them down. Each room you visit lights a candle above the page, and the notebook gives you a rank: Visitor first, then Squire, Archivist, and Keeper of the library. One last thing awaits those who note everything.</p></div>
     <div class="card"><h3>Pages to share</h3><p>Each chapter of the book and the fool's page are also shown on a leaf of parchment, with a button to copy the text and let others read it.</p></div>
   </div>
+  <p class="reset-row"><button class="reset-btn" type="button">Reset everything (notebook, candles, map, timeline)</button></p>
 </template>
 <template id="en-cure_title"><div class="kicker">Shelf I, account</div><h1>What I Saw of Eterna</h1></template>
 <template id="en-fol">
@@ -1798,6 +1803,12 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
     lb.classList.add('on');lb.scrollTop=0;$('lb-close').focus();
   }
   $('lb-close').onclick=function(){lb.classList.remove('on')};
+  document.addEventListener('click',function(e){
+    if(!e.target.closest||!e.target.closest('.reset-btn'))return;
+    if(!window.confirm(L("Tout effacer : carnet, bougies, carte, chronologie, succès ? Le site repart de zéro.","Erase everything: notebook, candles, map, timeline, achievements? The site starts over.")))return;
+    try{localStorage.removeItem('lb.v1');sessionStorage.removeItem('lb.intro')}catch(x){}
+    location.replace(location.pathname+location.search);
+  });
   $('lb-x').onclick=function(){lb.classList.remove('on')};
   lb.addEventListener('click',function(e){if(!e.target.closest('#lb-page,.bar,.lb-x'))lb.classList.remove('on')});
   $('lb-prev').onclick=function(){openImg(gi-1)};
