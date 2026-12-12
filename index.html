@@ -843,6 +843,46 @@ body.dread .slab .sheet p:not(.prov){animation:tremble .14s linear infinite}
   .slab .sheet p.tilt1::before,.slab .sheet p.tilt2::before,.slab .sheet p.tilt3::before{display:none}
   .slab .sheet::after{right:14px;top:14px;width:22px;height:25px}
 }
+/* ===== v13 : le recit des premiers colons, velin ronge sur une table ===== */
+.desk{position:relative;max-width:780px;margin:0 auto;padding:46px 46px 54px;border-radius:5px;
+  background:radial-gradient(ellipse 55% 40% at 82% 6%,rgba(255,170,75,.2),transparent 70%),radial-gradient(ellipse 90% 90% at 50% 45%,transparent 40%,rgba(0,0,0,.75)),linear-gradient(rgba(14,11,9,.66),rgba(14,11,9,.76)),url(tex/wood.jpg) 0 0/520px,#1a120c;
+  background-blend-mode:normal,normal,normal,luminosity,normal;
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.55),0 24px 50px rgba(0,0,0,.7)}
+.desk .frag{position:relative;isolation:isolate;max-width:640px;margin:0 auto;background:none;border:0;padding:52px 56px 118px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.6)) drop-shadow(4px 12px 14px rgba(0,0,0,.65))}
+.desk .frag::after{content:none}
+.desk .frag::before{content:"";position:absolute;inset:0;z-index:-1;
+  clip-path:polygon(0% 2.7px,5% 6.1px,10% 4.6px,15% 0.4px,20% 2.6px,25% 4.7px,30% 0.3px,35% 6.7px,40% 5.9px,45% 6px,50% 3.1px,55% 6.5px,60% 3.1px,65% 0.8px,70% 6.2px,75% 2.8px,80% 5.6px,85% 2.3px,90% 6.1px,95% 0.2px,100% 5.2px,calc(100% - 5.1px) 8%,calc(100% - 1.6px) 16%,calc(100% - 4.3px) 24%,calc(100% - 3.5px) 32%,calc(100% - 0.3px) 40%,calc(100% - 8.6px) 48%,calc(100% - 0.2px) 56%,calc(100% - 4.3px) 64%,calc(100% - 6.5px) 72%,calc(100% - 6.9px) 80%,calc(100% - 2.7px) 88%,100% calc(100% - 11px),98.8% calc(100% - 11.5px),97.5% calc(100% - 10.8px),96.3% calc(100% - 36.3px),95% calc(100% - 46px),93.8% calc(100% - 54.4px),92.5% calc(100% - 53.3px),91.3% calc(100% - 57.5px),90% calc(100% - 57.7px),88.8% calc(100% - 55.8px),87.5% calc(100% - 47.1px),86.3% calc(100% - 41.1px),85% calc(100% - 18.2px),83.8% calc(100% - 24px),82.5% calc(100% - 31.4px),81.3% calc(100% - 36.7px),80% calc(100% - 36.1px),78.8% calc(100% - 35.4px),77.5% calc(100% - 31.2px),76.3% calc(100% - 20.7px),75% calc(100% - 10.2px),73.8% calc(100% - 49px),72.5% calc(100% - 63.2px),71.3% calc(100% - 67.7px),70% calc(100% - 75.4px),68.8% calc(100% - 81.9px),67.5% calc(100% - 80.9px),66.3% calc(100% - 81.1px),65% calc(100% - 82.5px),63.8% calc(100% - 81.3px),62.5% calc(100% - 77.9px),61.3% calc(100% - 71.7px),60% calc(100% - 65.1px),58.8% calc(100% - 52.7px),57.5% calc(100% - 34.1px),56.3% calc(100% - 39.9px),55% calc(100% - 42.6px),53.8% calc(100% - 37.4px),52.5% calc(100% - 30px),51.3% calc(100% - 10.7px),50% calc(100% - 17px),48.8% calc(100% - 42.7px),47.5% calc(100% - 53.4px),46.3% calc(100% - 57.5px),45% calc(100% - 61.9px),43.8% calc(100% - 62.5px),42.5% calc(100% - 63px),41.3% calc(100% - 64.1px),40% calc(100% - 61.5px),38.8% calc(100% - 56.9px),37.5% calc(100% - 45.7px),36.3% calc(100% - 25.5px),35% calc(100% - 18.1px),33.8% calc(100% - 25.6px),32.5% calc(100% - 33.4px),31.3% calc(100% - 39px),30% calc(100% - 37.6px),28.8% calc(100% - 33.3px),27.5% calc(100% - 17.4px),26.3% calc(100% - 36.6px),25% calc(100% - 55.7px),23.8% calc(100% - 61.4px),22.5% calc(100% - 71px),21.3% calc(100% - 69.8px),20% calc(100% - 76.3px),18.8% calc(100% - 75.1px),17.5% calc(100% - 75.6px),16.3% calc(100% - 72.1px),15% calc(100% - 66.6px),13.8% calc(100% - 59.7px),12.5% calc(100% - 51.7px),11.3% calc(100% - 30.6px),10% calc(100% - 33.7px),8.8% calc(100% - 45.6px),7.5% calc(100% - 50.5px),6.3% calc(100% - 52.4px),5% calc(100% - 51.2px),3.8% calc(100% - 47.9px),2.5% calc(100% - 42.7px),1.3% calc(100% - 27px),0% calc(100% - 12.2px),7.7px 88%,0.7px 80%,3px 72%,5px 64%,6.9px 56%,1.3px 48%,0.5px 40%,5.5px 32%,1px 24%,4.7px 16%,2.9px 8%);
+  background:
+    radial-gradient(circle at 90% 22%,#1c0f06 0 3px,rgba(70,40,14,.8) 4px 5px,transparent 6px),
+    radial-gradient(circle at 92% 25%,#1c0f06 0 1.6px,transparent 3px),
+    radial-gradient(ellipse 5px 8px at 6% 58%,#1c0f06 0 55%,rgba(70,40,14,.75) 70%,transparent 100%),
+    radial-gradient(circle at 8% 61%,#1c0f06 0 1.5px,transparent 3px),
+    radial-gradient(circle at 47% 3.5%,#1c0f06 0 2px,rgba(70,40,14,.7) 3px,transparent 5px),
+    radial-gradient(ellipse 34% 22% at 4% 4%,rgba(52,26,6,.7),transparent 75%),
+    radial-gradient(ellipse 30% 26% at 100% 96%,rgba(52,26,6,.75),transparent 75%),
+    radial-gradient(ellipse 14% 9% at 72% 68%,rgba(78,46,16,.42),transparent 70%),
+    radial-gradient(ellipse 10% 14% at 22% 34%,rgba(95,62,24,.3),transparent 70%),
+    radial-gradient(circle at 62% 14%,rgba(60,52,28,.35) 0 9px,transparent 17px),
+    radial-gradient(circle at 66% 16%,rgba(60,52,28,.3) 0 5px,transparent 10px),
+    url(tex/leather.jpg) 0 0/520px,
+    url(tex/paper.jpg) 0 0/320px,
+    linear-gradient(170deg,#b99a62,#a9854d 55%,#8d6a38);
+  background-blend-mode:normal,normal,normal,normal,normal,multiply,multiply,multiply,multiply,multiply,multiply,soft-light,overlay,normal;
+  box-shadow:inset 0 0 90px rgba(60,32,8,.75),inset 0 0 18px rgba(40,18,4,.6)}
+/* encre tres ancienne : brune, inegale, qui palit ; lignes reglees au stylet */
+.desk .frag p{position:relative;margin:0 0 1em;font-size:21px;line-height:34px;color:#2c1806;text-shadow:0 0 1px rgba(44,24,6,.5);
+  background:repeating-linear-gradient(transparent 0 26px,rgba(74,44,14,.17) 26px 27px,transparent 27px 34px)}
+.desk .frag p:nth-of-type(2){color:#3b220c}
+.desk .frag p:nth-of-type(3){color:#2c1806}
+.desk .frag p:nth-of-type(5){color:#46290f;text-shadow:0 0 1.4px rgba(70,41,15,.55)}
+.desk .frag p:nth-of-type(7){color:#35200b}
+.desk .frag .gap{background:none;text-align:center;letter-spacing:.25em;color:#2e1a08;font-style:italic}
+.desk .frag::after{content:none}
+@media (max-width:700px){
+  .desk{padding:16px 6px 26px;margin:0 -8px}
+  .desk .frag{padding:34px 22px 104px}
+  .desk .frag p{font-size:19px}
+}
 .reset-row{margin:40px 0 10px;text-align:center}
 .reset-btn{font:inherit;font-size:15px;background:none;color:var(--parch-dim);border:1px dashed var(--line);padding:7px 16px;border-radius:3px;cursor:pointer}
 .reset-btn:hover{color:var(--parch);border-color:#a5483c}
@@ -1039,6 +1079,7 @@ body.dread .slab .sheet p:not(.prov){animation:tremble .14s linear infinite}
 <section class="room" id="room-colons" aria-label="Les premiers colons" data-blk="colons">
   <div class="title-block"><div class="kicker">Rayon III, fragment</div><h1>Le récit des premiers colons</h1></div>
   <p style="max-width:64ch;color:var(--parch-dim)">Le prêtre n'a jamais tenu ce récit. On dit qu'il fut gardé à la cathédrale, ou à la maison royale. Voici ce qui reste d'une copie, un seul feuillet, la moitié basse rongée.</p>
+  <div class="desk">
   <div class="frag">
     <p>… onze semaines de marche. Les charrettes ne roulent plus, nous les tirons. Les enfants ne pleurent plus. C'est cela qui m'effraie.</p>
     <p>Derrière nous, on dit que le soleil ne se montre plus que pour ceux qui le méritent. On dit aussi que ceux qui nous ont tout pris ne mangent pas et ne dorment pas, et qu'ils ont les mains blanches comme la neige. Je n'ai pas vu leurs mains. Ma mère les a vues.</p>
@@ -1048,6 +1089,7 @@ body.dread .slab .sheet p:not(.prov){animation:tremble .14s linear infinite}
     <p class="gap">· · ·</p>
     <p>… ne dites à personne d'où nous venons. Dites que nous venons d'ailleurs. Ceux de derrière n'aiment pas que l'on parle d'eux. Que celui qui lira ceci ne cherche pas le col.</p>
     <p class="gap">(le reste est illisible)</p>
+  </div>
   </div>
 </section>
 
@@ -1349,6 +1391,7 @@ body.dread .slab .sheet p:not(.prov){animation:tremble .14s linear infinite}
 <template id="en-colons">
   <div class="title-block"><div class="kicker">Shelf III, fragment</div><h1>The Account of the First Colonists</h1></div>
   <p style="max-width:64ch;color:var(--parch-dim)">The priest never held this account. It is said to have been kept at the cathedral, or at the royal house. Here is what remains of a copy, a single leaf, its lower half gnawed away.</p>
+  <div class="desk">
   <div class="frag">
     <p>… eleven weeks of marching. The carts no longer roll, we pull them. The children no longer cry. That is what frightens me.</p>
     <p>Behind us, they say the sun now shows itself only to those who deserve it. They also say that those who took everything from us do not eat and do not sleep, and that their hands are white as snow. I did not see their hands. My mother did.</p>
@@ -1358,6 +1401,7 @@ body.dread .slab .sheet p:not(.prov){animation:tremble .14s linear infinite}
     <p class="gap">· · ·</p>
     <p>… tell no one where we come from. Say we come from elsewhere. Those behind do not like to be spoken of. Let whoever reads this not look for the pass.</p>
     <p class="gap">(the rest is illegible)</p>
+  </div>
   </div>
 </template>
 <template id="en-jeu">
