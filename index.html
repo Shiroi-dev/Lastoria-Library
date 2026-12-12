@@ -559,6 +559,71 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
 .subnav a.cur .ic{color:var(--ink-0)}
 .subnav a.new::after{margin-left:2px}
 .subnav .home{border-style:dashed}
+/* ===== v8 : bibliotheque gothique, lecture plein ecran, deblocages visibles ===== */
+#candles{visibility:hidden}
+.new::after,.ng.new .ngb::after,.tile.new .st::before,.cat-n.some::before{display:none!important}
+/* rayons : arches de pierre, bois sombre, lueur de bougie */
+.cat{position:relative}
+.tiles{position:relative;padding:44px 24px 26px;gap:18px;border-radius:50% 50% 4px 4px/54px 54px 4px 4px;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 2px,transparent 2px 96px),repeating-linear-gradient(90deg,#1d130c 0 37px,#24180e 37px 61px,#1a110a 61px 96px);
+  box-shadow:inset 0 26px 50px rgba(0,0,0,.85),inset 0 -8px 20px rgba(0,0,0,.6),0 0 0 7px #2e2a25,0 0 0 9px #0d0b09,0 22px 40px rgba(0,0,0,.6)}
+.tiles::after{content:"";position:absolute;left:-14px;right:-14px;bottom:-20px;height:16px;border-radius:2px;background:linear-gradient(#6a4424,#3a2412 45%,#1d1209);box-shadow:0 10px 18px rgba(0,0,0,.7)}
+.tiles::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse 34% 60% at 6% 10%,rgba(255,170,70,.17),transparent 70%),radial-gradient(ellipse 34% 60% at 94% 10%,rgba(255,170,70,.15),transparent 70%);animation:flick 4.2s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:1}23%{opacity:.72}41%{opacity:.95}63%{opacity:.66}80%{opacity:.9}}
+.cat{margin-bottom:18px}
+/* couvertures : grain de cuir, filet dore, coins de metal */
+.tile{z-index:1;padding:26px 24px 20px;border-radius:3px 9px 9px 3px;border-width:1px 1px 1px 7px;border-color:rgba(0,0,0,.55)}
+.tile::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .7 -.12'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");opacity:.75}
+.tile>.frame{position:absolute;inset:9px;pointer-events:none;border:1px solid rgba(214,172,96,.45);box-shadow:inset 0 0 0 3px rgba(0,0,0,.25),inset 0 0 0 4px rgba(214,172,96,.2);
+  background:linear-gradient(135deg,#b8924a 0 50%,transparent 50%) 0 0/16px 16px no-repeat,linear-gradient(225deg,#b8924a 0 50%,transparent 50%) 100% 0/16px 16px no-repeat,linear-gradient(45deg,#8d6c32 0 50%,transparent 50%) 0 100%/16px 16px no-repeat,linear-gradient(315deg,#8d6c32 0 50%,transparent 50%) 100% 100%/16px 16px no-repeat}
+.tile b{color:#e8cf95;text-shadow:0 1px 0 #000,0 -1px 0 rgba(255,235,180,.25)}
+.tile .ic,.tile b,.tile small,.tile .st{position:relative}
+.tile.t1>.clasp{position:absolute;right:-5px;top:50%;width:16px;height:34px;margin-top:-17px;border-radius:2px;background:linear-gradient(90deg,#7d5f2c,#d8b264 60%,#6b5023);box-shadow:0 2px 5px rgba(0,0,0,.7)}
+.tile.new .st{color:transparent;font-size:0}
+.tile .st{padding-top:14px}
+.seal{position:absolute;top:-9px;right:14px;z-index:2;min-width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-family:var(--display);color:#f0d3b4;background:radial-gradient(circle at 36% 32%,#b0392c,#721b15 68%,#4c100c);box-shadow:0 3px 8px rgba(0,0,0,.65),inset 0 0 0 4px rgba(0,0,0,.18),inset 0 0 0 5px rgba(255,190,160,.18);transform:rotate(-11deg)}
+.cat-n.some{color:var(--parch-dim)}
+/* le jeu */
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:26px 0 6px}
+.cta{font-family:var(--display);font-size:19px;letter-spacing:.06em;text-decoration:none;color:var(--parch);border:1px solid var(--candle);padding:11px 24px;border-radius:3px;background:linear-gradient(#3a1f12,#24120b);transition:box-shadow .2s,transform .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(227,168,78,.3)}
+.cta.ghost{border-color:var(--line);background:none}
+.resume-row{display:flex;justify-content:center;margin:22px 0 0}
+.pitch{max-width:62ch;margin:0 auto 26px;text-align:center;font-size:22px;line-height:1.55}
+/* lecture plein ecran */
+body.inbook{overflow:hidden}
+body.inbook main{z-index:18}
+body.inbook #room-cure{animation:none}
+body.inbook #room-cure>.title-block,body.inbook #room-cure>.hint,body.inbook #room-cure>.subnav{display:none}
+body.inbook #room-cure .book.on{position:fixed;inset:0;z-index:18;display:flex;flex-direction:column;justify-content:center;padding:14px 16px 10px;background:radial-gradient(ellipse 80% 70% at 50% 45%,#2a1a0e,#090604 75%);overflow:auto}
+body.inbook .spread{width:100%;max-width:1060px;margin:auto auto 0;padding:16px 20px 14px}
+body.inbook .book-ui{margin:10px auto auto}
+body.inbook .book-ui{gap:8px}
+body.inbook .book-ui select{max-width:210px}
+body.inbook .book-ui .pg{min-width:120px}
+.pages h2 + p{break-inside:avoid}
+body.inbook .leaf{cursor:pointer}
+body.inbook .snd,body.inbook .mist{display:none}
+.book-ui .mini{min-width:44px}
+body.fs1 .pages p{font-size:21px}
+body.fs2 .pages p{font-size:23px}
+@media (max-width:860px){body.inbook .leaf{padding:20px 20px}body.inbook .spread{padding:8px}.book-ui button,.book-ui select{font-size:15px;padding:6px 10px}}
+/* deblocages */
+.toast.go{cursor:pointer;pointer-events:auto;text-decoration:underline;text-underline-offset:4px}
+.inkin{animation:ink 2.2s ease-out both}
+@keyframes ink{0%{opacity:0;filter:blur(7px)}60%{opacity:1;filter:blur(1.5px)}100%{opacity:1;filter:none}}
+.tl li.writing p,.tl li.writing .yr{animation:write 1.8s steps(40,end) both}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.beast.veiled .veil::before{content:"✠";display:flex;align-items:center;justify-content:center;width:66px;height:66px;border-radius:50%;font-size:28px;color:#f0c9a8;background:radial-gradient(circle at 36% 32%,#b0392c,#721b15 68%,#4c100c);box-shadow:0 4px 10px rgba(0,0,0,.7),inset 0 0 0 6px rgba(0,0,0,.18)}
+.beast.veiled.lifting .veil::before{animation:crack .48s ease-in both}
+@keyframes crack{30%{transform:scale(1.12) rotate(-4deg)}60%{clip-path:polygon(0 0,46% 0,58% 38%,44% 62%,55% 100%,0 100%);transform:translateX(-6px) rotate(-12deg)}100%{clip-path:polygon(0 0,46% 0,58% 38%,44% 62%,55% 100%,0 100%);transform:translate(-26px,22px) rotate(-40deg);opacity:0}}
+.snd:has(#snd-btn[aria-pressed="false"]) .layers{display:none}
+@media (min-width:1400px){.top-in{max-width:1360px}}
+@media (max-width:700px){
+  header.top{position:static}
+  nav .ng .nm{display:none}
+  nav .ng.open .nm{display:block}
+}
 .reset-row{margin:40px 0 10px;text-align:center}
 .reset-btn{font:inherit;font-size:15px;background:none;color:var(--parch-dim);border:1px dashed var(--line);padding:7px 16px;border-radius:3px;cursor:pointer}
 .reset-btn:hover{color:var(--parch);border-color:#a5483c}
@@ -586,6 +651,7 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
         <a href="#voix" data-r="voix" data-i="nav_voix">Qui parle ?</a>
       </div>
     </div>
+    <a href="#jeu" data-r="jeu" data-i="cat_game">Le jeu</a>
     <a href="#terres" data-r="terres" data-i="cat_map">Carte</a>
     <a href="#bestiaire" data-r="bestiaire" data-i="cat_best">Bestiaire</a>
     <a href="#chronologie" data-r="chronologie" data-i="cat_chrono">Chronologie</a>
@@ -625,11 +691,11 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
   <div class="intro-cols">
     <div class="card"><h3>Qui parle ici</h3><p>Des gens qui ne savent pas tout. Le prêtre dit « d'aucuns disent » quand il ne sait pas. Rien dans ces pages n'est la vérité entière, et c'est voulu.</p></div>
     <div class="card"><h3>Où lire d'abord</h3><p>Le livre du curé donne le fil : la cité, le siège, la Nuit, le refuge. Le feuillet du fol se lit ensuite, et de préférence pas à voix haute.</p></div>
-    <div class="card"><h3>Votre carnet</h3><p>Notez les rumeurs et les mots clés du livre, levez les voiles du bestiaire, allumez les huit bougies. Le carnet garde le compte dans ce navigateur seulement. <button class="linkbtn" id="open-note2" type="button">Ouvrir le carnet</button></p></div>
-    <div class="card"><h3>Le petit jeu</h3><p>Dans le livre du curé, les phrases soulignées en pointillés sont des <b>rumeurs</b> et les mots soulignés d'or des <b>mots clés</b> : cliquez-les pour les noter. Chaque salle visitée allume une bougie au-dessus de la page, et le carnet vous donne un rang, d'abord Visiteur, puis Écuyer, Archiviste, et Gardien de la bibliothèque. Une dernière chose attend ceux qui notent tout.</p></div>
+    <div class="card"><h3>Votre carnet</h3><p>Notez les rumeurs et les mots clés du livre, levez les voiles du bestiaire, ouvrez les huit salles. Le carnet garde le compte dans ce navigateur seulement. <button class="linkbtn" id="open-note2" type="button">Ouvrir le carnet</button></p></div>
+    <div class="card"><h3>Le petit jeu</h3><p>Dans le livre du curé, les phrases soulignées en pointillés sont des <b>rumeurs</b> et les mots soulignés d'or des <b>mots clés</b> : cliquez-les pour les noter. Un sceau « Nouveau » marque les salles que vous n'avez pas encore ouvertes, et le carnet vous donne un rang, d'abord Visiteur, puis Écuyer, Archiviste, et Gardien de la bibliothèque. Une dernière chose attend ceux qui notent tout.</p></div>
     <div class="card"><h3>Pages à partager</h3><p>Chaque chapitre du livre et le feuillet du fol sont aussi présentés sur une page de parchemin, avec un bouton pour copier le texte et le faire lire à d'autres.</p></div>
   </div>
-  <p class="reset-row"><button class="reset-btn" type="button">Tout remettre à zéro (carnet, bougies, carte, chronologie)</button></p>
+  <p class="reset-row"><button class="reset-btn" type="button">Tout remettre à zéro (carnet, salles, carte, chronologie)</button></p>
 </section>
 
 <!-- LIVRE DU CURE -->
@@ -752,6 +818,22 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
     <p>… ne dites à personne d'où nous venons. Dites que nous venons d'ailleurs. Ceux de derrière n'aiment pas que l'on parle d'eux. Que celui qui lira ceci ne cherche pas le col.</p>
     <p class="gap">(le reste est illisible)</p>
   </div>
+</section>
+
+<!-- LE JEU -->
+<section class="room" id="room-jeu" aria-label="Last Squires" data-blk="jeu">
+  <div class="title-block"><div class="kicker">Un jeu d'horreur coopératif, en développement</div><h1>Last Squires</h1></div>
+  <p class="pitch">La cité d'Eterna n'a plus de jour. Vous êtes de jeunes écuyers, et l'on vous envoie y retourner.</p>
+  <div class="lands">
+    <div class="card"><span class="tag warm">Ensemble</span><h3>Jusqu'à quatre</h3><p>Vous partez en ligne avec d'autres écuyers. Personne ne devrait marcher seul là-bas.</p></div>
+    <div class="card"><span class="tag cold">La cité</span><h3>Une ville qui n'a pas oublié</h3><p>Des rues, des maisons, un château. Ce qui y marche encore ne marche pas de son propre pas.</p></div>
+    <div class="card"><span class="tag warm">La lumière</span><h3>La seule chose chaude</h3><p>Vos flammes et celles des vôtres. Tout le reste, dehors, est froid.</p></div>
+    <div class="card"><span class="tag">Le convoi</span><h3>Le chariot</h3><p>Il part avec vous et porte ce qu'il faut pour tenir. Il faudra le mener, et revenir avec.</p></div>
+    <div class="card"><span class="tag cold">Les gemmes</span><h3>Des pierres claires</h3><p>Elles répondent à qui les tient, et l'on ne donne jamais pour rien.</p></div>
+    <div class="card"><span class="tag">Survivre</span><h3>Se cacher, ou tenir tête</h3><p>Tout combat n'est pas à livrer. Une ombre bien choisie vaut parfois mieux qu'une lame.</p></div>
+  </div>
+  <div class="cta-row"><a class="cta" href="#cure">Lire ce qu'en dit le vieux prêtre</a><a class="cta ghost" href="#accueil">Entrer dans la bibliothèque</a></div>
+  <p class="cap" style="margin-top:22px">Last Squires, par Shiroi. Le jeu est en cours de fabrication : ce que vous lisez ici peut encore changer.</p>
 </section>
 
 <!-- QUI PARLE -->
@@ -1008,11 +1090,11 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
   <div class="intro-cols">
     <div class="card"><h3>Who is speaking here</h3><p>People who do not know everything. The priest says “some say” when he does not know. Nothing on these pages is the whole truth, and that is on purpose.</p></div>
     <div class="card"><h3>Where to read first</h3><p>The priest's book gives the thread: the city, the siege, the Night, the refuge. The fool's page comes next, and preferably not aloud.</p></div>
-    <div class="card"><h3>Your notebook</h3><p>Note the rumours and keywords of the book, lift the veils of the bestiary, light the eight candles. The notebook keeps count in this browser only. <button class="linkbtn" id="open-note2" type="button">Open the notebook</button></p></div>
-    <div class="card"><h3>The little game</h3><p>In the priest's book, phrases underlined with dots are <b>rumours</b> and words underlined in gold are <b>keywords</b>: click them to note them down. Each room you visit lights a candle above the page, and the notebook gives you a rank: Visitor first, then Squire, Archivist, and Keeper of the library. One last thing awaits those who note everything.</p></div>
+    <div class="card"><h3>Your notebook</h3><p>Note the rumours and keywords of the book, lift the veils of the bestiary, open the eight rooms. The notebook keeps count in this browser only. <button class="linkbtn" id="open-note2" type="button">Open the notebook</button></p></div>
+    <div class="card"><h3>The little game</h3><p>In the priest's book, phrases underlined with dots are <b>rumours</b> and words underlined in gold are <b>keywords</b>: click them to note them down. A “New” seal marks the rooms you have not opened yet, and the notebook gives you a rank: Visitor first, then Squire, Archivist, and Keeper of the library. One last thing awaits those who note everything.</p></div>
     <div class="card"><h3>Pages to share</h3><p>Each chapter of the book and the fool's page are also shown on a leaf of parchment, with a button to copy the text and let others read it.</p></div>
   </div>
-  <p class="reset-row"><button class="reset-btn" type="button">Reset everything (notebook, candles, map, timeline)</button></p>
+  <p class="reset-row"><button class="reset-btn" type="button">Reset everything (notebook, rooms, map, timeline)</button></p>
 </template>
 <template id="en-cure_title"><div class="kicker">Shelf I, account</div><h1>What I Saw of Eterna</h1></template>
 <template id="en-fol">
@@ -1044,6 +1126,20 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
     <p>… tell no one where we come from. Say we come from elsewhere. Those behind do not like to be spoken of. Let whoever reads this not look for the pass.</p>
     <p class="gap">(the rest is illegible)</p>
   </div>
+</template>
+<template id="en-jeu">
+  <div class="title-block"><div class="kicker">A co-op horror game, in development</div><h1>Last Squires</h1></div>
+  <p class="pitch">The city of Eterna has no more day. You are young squires, and you are sent back into it.</p>
+  <div class="lands">
+    <div class="card"><span class="tag warm">Together</span><h3>Up to four</h3><p>You set out online with other squires. No one should walk alone down there.</p></div>
+    <div class="card"><span class="tag cold">The city</span><h3>A town that has not forgotten</h3><p>Streets, houses, a castle. What still walks there does not walk at its own pace.</p></div>
+    <div class="card"><span class="tag warm">The light</span><h3>The only warm thing</h3><p>Your flames and your companions'. Everything else, out there, is cold.</p></div>
+    <div class="card"><span class="tag">The convoy</span><h3>The cart</h3><p>It leaves with you and carries what you need to hold out. You will have to lead it, and come back with it.</p></div>
+    <div class="card"><span class="tag cold">The gems</span><h3>Clear stones</h3><p>They answer whoever holds them, and nothing is ever given for free.</p></div>
+    <div class="card"><span class="tag">Survive</span><h3>Hide, or stand your ground</h3><p>Not every fight is to be fought. A well-chosen shadow is sometimes worth more than a blade.</p></div>
+  </div>
+  <div class="cta-row"><a class="cta" href="#cure">Read what the old priest says</a><a class="cta ghost" href="#accueil">Enter the library</a></div>
+  <p class="cap" style="margin-top:22px">Last Squires, by Shiroi. The game is still being made: what you read here may still change.</p>
 </template>
 <template id="en-voix">
   <div class="title-block"><div class="kicker">Shelf VIII, the voices</div><h1>Who speaks?</h1></div>
@@ -1197,10 +1293,10 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
 
 <script>
 (function(){
-  var rooms=['accueil','cure','fol','colons','voix','terres','bestiaire','chronologie','galerie'];
+  var rooms=['accueil','jeu','cure','fol','colons','voix','terres','bestiaire','chronologie','galerie'];
   var CANDLES=['cure','fol','colons','voix','terres','bestiaire','chronologie','galerie'];
   var NAMES={
-    cure:["Le livre du curé","The priest's book"],fol:["Le feuillet du fol","The fool's page"],colons:["Les premiers colons","The first colonists"],voix:["Qui parle ?","Who speaks?"],
+    cure:["Le livre du curé","The priest's book"],fol:["Le feuillet du fol","The fool's page"],colons:["Les premiers colons","The first colonists"],voix:["Qui parle ?","Who speaks?"],jeu:["Le jeu","The game"],
     terres:["Les terres","The lands"],bestiaire:["Le bestiaire","The bestiary"],chronologie:["La chronologie","The timeline"],galerie:["Les pages à partager","The pages to share"]
   };
   var COLD={fol:1,bestiaire:1};
@@ -1220,7 +1316,7 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
     scroll:'M7 4h11a2 2 0 0 1 2 2v11a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-1h3 M7 4a3 3 0 0 0-3 3v9 M10 9h7 M10 13h7',
     home:'M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6'
   };
-  var ROOMICON={cure:'book',fol:'page',colons:'pass',voix:'voice',terres:'map',bestiaire:'eye',chronologie:'hourglass',galerie:'scroll'};
+  var ROOMICON={jeu:'pass',cure:'book',fol:'page',colons:'pass',voix:'voice',terres:'map',bestiaire:'eye',chronologie:'hourglass',galerie:'scroll'};
   var GROUPS=[['cure','fol','colons','voix'],['terres','bestiaire','chronologie','galerie']];
   function icon(n){var i=document.createElement('i');i.className='ic';i.dataset.ic=n;return i}
   /* icones, marques "pas encore visite" (une petite flamme), barre de navigation propre a chaque salle */
@@ -1250,7 +1346,7 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
   }
 
   /* Etat du lecteur, gardé dans ce navigateur seulement */
-  var S={rooms:{},notes:{},kw:{},veils:{},flags:{},ach:{},spread:0,open:0,rank:0,tut:0,mapk:{},mapinit:0,maxc:-1,lang:'',snd:{vol:35,layers:{c:1,m:0,b:1}}};
+  var S={rooms:{},notes:{},kw:{},veils:{},flags:{},ach:{},spread:0,open:0,rank:0,tut:0,mapk:{},mapinit:0,maxc:-1,fs:0,mapnew:{},tlseen:{},lang:'',snd:{vol:35,layers:{c:1,m:0,b:1}}};
   try{var raw=localStorage.getItem('lb.v1');if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object'){for(var k in S){if(o[k]!==undefined&&typeof o[k]===typeof S[k])S[k]=o[k]}}}}catch(e){}
   if(!S.snd||typeof S.snd!=='object')S.snd={};
   if(typeof S.snd.vol!=='number')S.snd.vol=35;
@@ -1266,7 +1362,7 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
     brand:["Bibliothèque de Lastoria","Lastoria Library"],
     nav_cure:["Le livre du curé","The priest's book"],nav_fol:["Le feuillet du fol","The fool's page"],nav_colons:["Les premiers colons","The first colonists"],nav_voix:["Qui parle ?","Who speaks?"],
     nav_terres:["Les terres","The lands"],nav_best:["Bestiaire des rumeurs","Bestiary of rumours"],nav_chrono:["Chronologie","Timeline"],nav_gal:["Pages à partager","Pages to share"],
-    cat_hist:["Histoires","Stories"],cat_map:["Carte","Map"],cat_best:["Bestiaire","Bestiary"],cat_chrono:["Chronologie","Timeline"],cat_share:["Pages à partager","Pages to share"],
+    cat_game:["Le jeu","The game"],cat_hist:["Histoires","Stories"],cat_map:["Carte","Map"],cat_best:["Bestiaire","Bestiary"],cat_chrono:["Chronologie","Timeline"],cat_share:["Pages à partager","Pages to share"],
     notebook:["Carnet","Notebook"],
     cure_hint:["Un livre qui se lit à deux pages. Les phrases soulignées en pointillés sont des rumeurs, les mots soulignés d'or sont des mots clés : cliquez pour les noter dans votre carnet.","A book read two pages at a time. Sentences underlined with dots are rumours, words underlined in gold are keywords: click to add them to your notebook."],
     cover_title:["Ce que j'ai vu d'Eterna","What I Saw of Eterna"],cover_sub:["écrit par un vieux prêtre, réfugié à Lastoria","written by an old priest, a refugee in Lastoria"],cover_hint:["Ouvrir le livre","Open the book"],
@@ -1307,7 +1403,7 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
   function kwDef(k){return KWD[k][lang==='en'?1:0][1]}
 
   var toastEl=$('toast'),toastT;
-  function toast(t,kind){toastEl.textContent=t;toastEl.className='toast on'+(kind?' '+kind:'');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('on')},kind?4000:2800)}
+  function toast(t,kind,href){toastEl.textContent=t;toastEl.className='toast on'+(kind?' '+kind:'')+(href?' go':'');toastEl.onclick=href?function(){location.hash=href;toastEl.classList.remove('on')}:null;clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('on')},href?6500:(kind?4000:2800))}
 
   /* Blocs de contenu : le français est dans la page, l'anglais dans des <template> */
   var blocks=[].slice.call(document.querySelectorAll('[data-blk]')),FRB={};
@@ -1457,7 +1553,7 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
   function isNarrow(){return window.matchMedia('(max-width:860px)').matches}
   function layout(){
     if(!book.classList.contains('on'))return;
-    var ph=Math.max(380,Math.min(680,Math.round(window.innerHeight*0.66)));
+    var ph=document.body.classList.contains('inbook')?Math.max(300,window.innerHeight-(document.querySelector('#book .book-ui').offsetHeight||45)-140):Math.max(380,Math.min(680,Math.round(window.innerHeight*0.66)));
     leaf.style.setProperty('--ph',ph+'px');
     var gap=parseFloat(getComputedStyle(pages).columnGap)||0;
     var W=pv.clientWidth;if(W<50)return;
@@ -1495,7 +1591,7 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
   function openBook(instant){
     cover.classList.add('opening');if(!instant)bookThud(true);
     var finish=function(){
-      cover.style.display='none';book.classList.add('on');S.open=1;save();
+      cover.style.display='none';book.classList.add('on');document.body.classList.add('inbook');S.open=1;save();
       want=S.spread||0;layout();
       if(document.fonts&&document.fonts.ready){document.fonts.ready.then(layout)}
     };
@@ -1507,9 +1603,10 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
   nextB.addEventListener('click',function(){go(want+1)});
   sel.addEventListener('change',function(){go(parseInt(sel.value,10)||0)});
   leaf.addEventListener('click',function(e){
-    if(e.target.closest('.rum,.kw'))return;
-    var r=leaf.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
-    if(x<0.07)go(want-1);else if(x>0.93)go(want+1);
+    /* cliquer la page de droite avance, la page de gauche recule */
+    if(e.target.closest('.rum,.kw,a,button'))return;
+    if(String(window.getSelection&&window.getSelection()))return;
+    var r=leaf.getBoundingClientRect();go(want+(e.clientX<r.left+r.width/2?-1:1));
   });
   var sx=null;
   leaf.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
@@ -1522,6 +1619,7 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
     cure:{t:["Ce que j'ai vu d'Eterna","What I Saw of Eterna"],k:["Rayon I · récit","Shelf I · account"],e:["« Ce que j'ai vu, je l'écris, quand je m'en souviens. »","“What I saw, I write down, when I remember it.”"],d:["Le récit d'un vieux prêtre : la cité, le siège, la Nuit, le refuge.","An old priest's account: the city, the siege, the Night, the refuge."]},
     fol:{t:["Le feuillet du fol","The Fool's Page"],k:["Rayon II · document trouvé","Shelf II · a found document"],e:["« Ne le lisez pas à voix haute. »","“Do not read it aloud.”"],d:["Un feuillet trouvé sous une dalle. À lire sans voix.","A page found beneath a flagstone. To be read silently."]},
     colons:{t:["Le récit des premiers colons","The Account of the First Colonists"],k:["Rayon III · fragment","Shelf III · fragment"],e:["« Que celui qui lira ceci ne cherche pas le col. »","“Let whoever reads this not look for the pass.”"],d:["Un seul feuillet, la moitié basse rongée.","A single leaf, its lower half gnawed away."]},
+    jeu:{t:["Last Squires","Last Squires"],k:["Un jeu d'horreur coopératif","A co-op horror game"],e:["« Les jeunes écuyers partent vers la cité. »","“The young squires set out for the city.”"],d:["En développement.","In development."]},
     voix:{t:["Qui parle ?","Who Speaks?"],k:["Rayon VIII · les voix","Shelf VIII · the voices"],e:["« D'aucuns disent. »","“Some say.”"],d:["Les voix de la bibliothèque, et ce qu'on peut leur croire.","The voices of the library, and how far to trust them."]},
     terres:{t:["Les terres connues","The Known Lands"],k:["Rayon IV · carte","Shelf IV · map"],e:["« Les marchands d'avant en parlaient. »","“The merchants of before spoke of it.”"],d:["Une carte à demi devinée, de seconde main.","A half-guessed map, secondhand."]},
     bestiaire:{t:["Bestiaire des rumeurs","Bestiary of Rumours"],k:["Rayon V · ce qu'on raconte","Shelf V · what is told"],e:["« Je ne dis pas que c'est vrai. Je dis que c'est dit. »","“I do not say it is true. I say it is said.”"],d:["Neuf rumeurs, chacune sous un voile.","Nine rumours, each beneath a veil."]},
@@ -1561,7 +1659,7 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
     var b=$('about-body');b.innerHTML='';
     b.appendChild(el('h2','',L("À propos","About")));
     [L("Cette bibliothèque rassemble des textes de fiction du jeu Last Squires, œuvre de Shiroi. Tout y est raconté par des gens qui ne savent pas tout : rien n'est la vérité entière.","This library gathers works of fiction from the game Last Squires, by Shiroi. Everything is told by people who do not know everything: nothing here is the whole truth."),
-     L("Votre carnet (rumeurs, mots clés, voiles levés, bougies) est gardé dans ce navigateur seulement. Rien n'est envoyé nulle part.","Your notebook (rumours, keywords, lifted veils, candles) is kept in this browser only. Nothing is sent anywhere."),
+     L("Votre carnet (rumeurs, mots clés, voiles levés, salles ouvertes) est gardé dans ce navigateur seulement. Rien n'est envoyé nulle part.","Your notebook (rumours, keywords, lifted veils, rooms opened) is kept in this browser only. Nothing is sent anywhere."),
      L("Le son est fabriqué par le navigateur, sans enregistrement. Le parchemin, le livre et les sceaux sont dessinés par le code : le site ne contient aucune image.","The sound is made by the browser, with no recording. The parchment, the book and the seals are drawn by code: the site contains no image file."),
      L("Police : IM Fell (licence OFL). Tous droits réservés sur les textes.","Font: IM Fell (OFL licence). All rights reserved on the texts.")].forEach(function(t){b.appendChild(el('p','',t))});
     aboutEl.classList.add('on');$('about-close').focus();
@@ -1621,12 +1719,14 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
     document.body.dataset.lantern=LANTERN[h]?'1':'0';
     document.querySelectorAll('nav a').forEach(function(a){if(a.dataset.r===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     var ng=$('ng-hist');ng.classList.toggle('cur',['cure','fol','colons','voix'].indexOf(h)>=0);ng.classList.remove('open');$('ngb-hist').setAttribute('aria-expanded','false');
-    if(h!=='accueil'&&!S.rooms[h]){S.rooms[h]=1;save();setTimeout(function(){toast(L("Une bougie s'allume : ","A candle is lit: ")+P(NAMES[h])+".")},cineBusy?2300:0)}
-    decorate();
+    if(h!=='accueil'&&h!=='jeu'&&!S.rooms[h]){S.rooms[h]=1;save();setTimeout(function(){toast(L("Nouvelle salle ouverte : ","New room opened: ")+P(NAMES[h])+".")},cineBusy?2300:0)}
+    decorate();extras();
     if(h==='cure'){if(S.open&&!book.classList.contains('on')){openBook(true)}else{layout()}}
     hideTip();
     if(h!=='cure'){document.body.classList.remove('inbook');$('rdbar').style.width='0';clearTut()}
-    else if(book.classList.contains('on'))document.body.classList.add('inbook');
+    else if(book.classList.contains('on')){document.body.classList.add('inbook');layout()}
+    if(h==='terres')setTimeout(inkNew,cineBusy?2500:400);
+    if(h==='chronologie')setTimeout(writeNew,cineBusy?2500:400);
     window.scrollTo(0,0);
     refresh(!booted);
   }
@@ -1671,8 +1771,8 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
 
   /* Succès, rang, bougies, carnet */
   var ACH=[
-    {id:'a1',t:["Première bougie","First candle"],d:["Entrer dans une salle de la bibliothèque.","Enter a room of the library."],ok:function(){return count(S.rooms)>=1}},
-    {id:'a2',t:["Les huit bougies","The eight candles"],d:["Visiter les huit salles.","Visit all eight rooms."],ok:function(){return count(S.rooms)>=CANDLES.length}},
+    {id:'a1',t:["Premier pas","First step"],d:["Entrer dans une salle de la bibliothèque.","Enter a room of the library."],ok:function(){return count(S.rooms)>=1}},
+    {id:'a2',t:["Les huit salles","The eight rooms"],d:["Visiter les huit salles.","Visit all eight rooms."],ok:function(){return count(S.rooms)>=CANDLES.length}},
     {id:'a3',t:["Jusqu'à la dernière page","To the last page"],d:["Arriver à la fin du livre du curé.","Reach the end of the priest's book."],ok:function(){return !!S.flags.end}},
     {id:'a4',t:["Oreille fine","Keen ear"],d:["Noter cinq rumeurs dans le livre du curé.","Note five rumours in the priest's book."],ok:function(){return count(S.notes)>=5}},
     {id:'a5',t:["Mémoire des rumeurs","Memory of rumours"],d:["Noter toutes les rumeurs du livre du curé.","Note every rumour in the priest's book."],ok:function(){return rumTotal>0&&count(S.notes)>=rumTotal}},
@@ -1698,7 +1798,7 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
     var bar=el('div','bar'),fill=el('i'),lo=RANKS[ri][0],hi=next?next[0]:lo+1;
     fill.style.width=Math.min(100,Math.round((p-lo)/(hi-lo)*100))+'%';bar.appendChild(fill);body.appendChild(bar);
 
-    body.appendChild(el('h3','',L('Bougies (','Candles (')+count(S.rooms)+' / '+CANDLES.length+')'));
+    body.appendChild(el('h3','',L('Salles ouvertes (','Rooms opened (')+count(S.rooms)+' / '+CANDLES.length+')'));
     var ul=el('ul','dlist');
     CANDLES.forEach(function(r){ul.appendChild(el('li',S.rooms[r]?'on':'',P(NAMES[r])))});body.appendChild(ul);
 
@@ -1754,6 +1854,7 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
     if(drawer.classList.contains('on'))renderDrawer();
     if(refreshMap)refreshMap(quiet);
     decorate();
+    extras();
   }
   function openDrawer(){renderDrawer();drawer.classList.add('on');drawer.setAttribute('aria-hidden','false')}
   function closeDrawer(){drawer.classList.remove('on');drawer.setAttribute('aria-hidden','true')}
@@ -1805,7 +1906,7 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
   $('lb-close').onclick=function(){lb.classList.remove('on')};
   document.addEventListener('click',function(e){
     if(!e.target.closest||!e.target.closest('.reset-btn'))return;
-    if(!window.confirm(L("Tout effacer : carnet, bougies, carte, chronologie, succès ? Le site repart de zéro.","Erase everything: notebook, candles, map, timeline, achievements? The site starts over.")))return;
+    if(!window.confirm(L("Tout effacer : carnet, salles, carte, chronologie, succès ? Le site repart de zéro.","Erase everything: notebook, rooms, map, timeline, achievements? The site starts over.")))return;
     try{localStorage.removeItem('lb.v1');sessionStorage.removeItem('lb.intro')}catch(x){}
     location.replace(location.pathname+location.search);
   });
@@ -1893,8 +1994,8 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
         cluesEl.appendChild(ul);
       }
       CL.forEach(function(c){
-        if(known[c.k]&&!S.mapk[c.k]){S.mapk[c.k]=1;save();
-          if(!quiet&&S.mapinit)setTimeout(function(){toast(L("La carte s'enrichit : ","The map grows: ")+P(c.r),'ach')},1400)}
+        if(known[c.k]&&!S.mapk[c.k]){S.mapk[c.k]=1;S.mapnew[c.k]=1;save();
+          if(!quiet&&S.mapinit)setTimeout(function(){toast(L("La carte s'enrichit : ","The map grows: ")+P(c.r),'ach','#terres')},1400)}
       });
       S.mapinit=1;
       refreshTl();
@@ -2141,7 +2242,7 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
   });
 
   /* Changer de langue */
-  function enhance(){indexRumors();wrapKeywords();applyNotes();wireBeasts();buildGallery();if(refreshMap)refreshMap(true);decorate()}
+  function enhance(){indexRumors();wrapKeywords();applyNotes();wireBeasts();buildGallery();if(refreshMap)refreshMap(true);decorate();extras()}
   function setLang(l,keepSpread){
     if(l===lang&&keepSpread)return;
     var ratio=total>1?want/(total-1):0;
@@ -2165,6 +2266,54 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
       if(e.key==='ArrowLeft')go(want-1);
     }
   });
+
+  /* v8 : sceaux, reprise de lecture, taille du texte, lecture au clic, deblocages visibles */
+  function extras(){
+    document.querySelectorAll('.tile').forEach(function(t){
+      if(!t.querySelector('.frame')){var f=document.createElement('span');f.className='frame';t.appendChild(f);if(t.classList.contains('t1')){var c=document.createElement('span');c.className='clasp';t.appendChild(c)}}
+      var seal=t.querySelector('.seal'),isNew=t.classList.contains('new');
+      if(isNew&&!seal){seal=document.createElement('span');seal.className='seal';t.appendChild(seal)}
+      if(!isNew&&seal)seal.remove();else if(seal)seal.textContent=L('Nouveau','New');
+    });
+    var home=$('room-accueil'),sh=home&&home.querySelector('.shelves');
+    if(sh){
+      var row=home.querySelector('.resume-row');
+      if(!row){row=document.createElement('p');row.className='resume-row';sh.parentNode.insertBefore(row,sh)}
+      row.innerHTML='';
+      var a=document.createElement('a');a.href=S.spread>0?'#cure':'#jeu';a.className='cta';
+      a.textContent=S.spread>0?L('Reprendre la lecture du livre du curé','Resume reading the priest\'s book'):L('Qu\'est-ce que Last Squires ?','What is Last Squires?');
+      row.appendChild(a);
+    }
+  }
+  function applyFs(){document.body.classList.toggle('fs1',S.fs===1);document.body.classList.toggle('fs2',S.fs===2)}
+  function inkNew(){
+    var svg=$('map-svg'),any=false;
+    Object.keys(S.mapnew).forEach(function(k){
+      svg.querySelectorAll('[data-need="'+k+'"]').forEach(function(e){e.classList.remove('inkin');void e.getBoundingClientRect();e.classList.add('inkin')});any=true;
+    });
+    if(any){S.mapnew={};save();setTimeout(scratch,200);setTimeout(scratch,800)}
+  }
+  function writeNew(){
+    var lis=document.querySelectorAll('#room-chronologie .tl li'),any=false;
+    lis.forEach(function(li,i){
+      if(li.classList.contains('locked')||S.tlseen[i])return;
+      S.tlseen[i]=1;li.classList.add('writing');any=true;
+      setTimeout(function(){li.classList.remove('writing')},2200);
+    });
+    if(any){save();scratch()}
+  }
+  (function(){
+    var ui=document.querySelector('#book .book-ui');
+    function mk(txt,cls,fn){var b=document.createElement('button');b.type='button';b.textContent=txt;if(cls)b.className=cls;b.addEventListener('click',fn);ui.appendChild(b);return b}
+    mk('A−','mini',function(){S.fs=Math.max(0,S.fs-1);save();applyFs();layout()}).setAttribute('aria-label','Texte plus petit / Smaller text');
+    mk('A+','mini',function(){S.fs=Math.min(2,S.fs+1);save();applyFs();layout()}).setAttribute('aria-label','Texte plus grand / Larger text');
+    var nb=mk('','mini nbk',function(e){e.stopPropagation();openDrawer()});
+    nb.textContent='✎';nb.setAttribute('aria-label','Carnet / Notebook');nb.title='Carnet / Notebook';
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&curRoom==='cure'&&book.classList.contains('on')&&!drawer.classList.contains('on')&&!lb.classList.contains('on')&&!cineBusy)$('close-book').click();
+    });
+    applyFs();
+  })();
 
   /* Braises qui montent (decor seulement, coupees si l'on prefere moins de mouvement) */
   if(!reduce){
