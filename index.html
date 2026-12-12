@@ -296,7 +296,7 @@ body.dread .cdl.lit::before{animation:none;opacity:0}
 .beast.lifting{animation:shake .48s linear}
 @keyframes shake{0%,100%{transform:translate(0)}20%{transform:translate(-3px,1px)}40%{transform:translate(3px,-1px)}60%{transform:translate(-2px,-1px)}80%{transform:translate(2px,1px)}}
 
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.cdl.lit::before{opacity:1}body.dread .dread-msg{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.cdl.lit::before{opacity:1}body.dread .dread-msg{opacity:1}}
 /* ===== v3 : langue, vrai tourne-page, mots clés, rumeurs, sons ===== */
 .lang{display:flex}
 .lang button{font:inherit;font-size:14px;letter-spacing:.06em;background:var(--ink-2);color:var(--parch-dim);border:1px solid var(--line);padding:3px 10px;cursor:pointer}
@@ -560,7 +560,7 @@ nav a.new::after{margin-left:6px;vertical-align:1px}
 .subnav a.new::after{margin-left:2px}
 .subnav .home{border-style:dashed}
 /* ===== v8 : bibliotheque gothique, lecture plein ecran, deblocages visibles ===== */
-#candles{visibility:hidden}
+#candles{display:none}
 .new::after,.ng.new .ngb::after,.tile.new .st::before,.cat-n.some::before{display:none!important}
 /* rayons : arches de pierre, bois sombre, lueur de bougie */
 .cat{position:relative}
@@ -595,7 +595,7 @@ body.inbook{overflow:hidden}
 body.inbook main{z-index:18}
 body.inbook #room-cure{animation:none}
 body.inbook #room-cure>.title-block,body.inbook #room-cure>.hint,body.inbook #room-cure>.subnav{display:none}
-body.inbook #room-cure .book.on{position:fixed;inset:0;z-index:18;display:flex;flex-direction:column;justify-content:center;padding:14px 16px 10px;background:radial-gradient(ellipse 80% 70% at 50% 45%,#2a1a0e,#090604 75%);overflow:auto}
+body.inbook #room-cure .book.on{position:fixed;inset:0;z-index:18;display:flex;flex-direction:column;padding:14px 16px 10px;background:radial-gradient(ellipse 80% 70% at 50% 45%,#2a1a0e,#090604 75%);overflow:auto}
 body.inbook .spread{width:100%;max-width:1060px;margin:auto auto 0;padding:16px 20px 14px}
 body.inbook .book-ui{margin:10px auto auto}
 body.inbook .book-ui{gap:8px}
@@ -609,7 +609,7 @@ body.fs1 .pages p{font-size:21px}
 body.fs2 .pages p{font-size:23px}
 @media (max-width:860px){body.inbook .leaf{padding:20px 20px}body.inbook .spread{padding:8px}.book-ui button,.book-ui select{font-size:15px;padding:6px 10px}}
 /* deblocages */
-.toast.go{cursor:pointer;pointer-events:auto;text-decoration:underline;text-underline-offset:4px}
+.toast.on.go{cursor:pointer;pointer-events:auto;text-decoration:underline;text-underline-offset:4px}
 .inkin{animation:ink 2.2s ease-out both}
 @keyframes ink{0%{opacity:0;filter:blur(7px)}60%{opacity:1;filter:blur(1.5px)}100%{opacity:1;filter:none}}
 .tl li.writing p,.tl li.writing .yr{animation:write 1.8s steps(40,end) both}
@@ -623,7 +623,82 @@ body.fs2 .pages p{font-size:23px}
   header.top{position:static}
   nav .ng .nm{display:none}
   nav .ng.open .nm{display:block}
+  nav .ng .ngb{pointer-events:auto}
 }
+/* ===== v9 : livre a deux faces, bords cliquables, folios, barre de lecture ===== */
+.cover .cover-in{transform-style:preserve-3d;background:none;box-shadow:none;padding:0;display:block;transition:transform 1.2s cubic-bezier(.45,.05,.25,1)}
+.cv-front,.cv-back{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:44px 34px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px 14px 14px 6px}
+.cv-front{background:radial-gradient(120% 90% at 30% 15%,rgba(255,255,255,.07),transparent 60%),linear-gradient(135deg,#4d1b16,#260c0a 75%);box-shadow:inset 0 0 0 10px #260c0a,inset 0 0 0 12px rgba(201,151,74,.65),inset 0 0 80px rgba(0,0,0,.75),0 30px 60px rgba(0,0,0,.8)}
+/* dos interieur de la couverture : garde de parchemin dans un bord de cuir */
+.cv-back{transform:rotateY(180deg);border-radius:14px 6px 6px 14px;border:11px solid #260c0a;background:repeating-linear-gradient(45deg,rgba(122,42,30,.09) 0 2px,transparent 2px 18px),repeating-linear-gradient(-45deg,rgba(122,42,30,.09) 0 2px,transparent 2px 18px),linear-gradient(270deg,#9d8a60,#d3c197 16%,#cbb78a);box-shadow:inset 0 0 50px rgba(70,42,14,.55)}
+.cv-ex{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 26px;border:3px double #6a4a22;background:rgba(226,211,172,.92);color:#3d2914;font-style:italic;font-size:17px}
+.cv-ex .cv-orn{font-size:30px;color:#8c2d24;font-style:normal}
+.cv-ex b{font-family:var(--display);font-weight:400;font-style:normal;font-size:20px;color:#6a1f17}
+/* la premiere page, visible sous la couverture */
+.cv-under{position:absolute;inset:5px 9px 5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px;border-radius:2px 8px 8px 2px;color:#3d2914;background:linear-gradient(90deg,#a8956a,#dccaa0 12%,#cfbb8c);box-shadow:inset 0 0 50px rgba(90,55,20,.4),3px 0 0 #b6a273,6px 0 0 #cdb98a,9px 0 0 #a99569,12px 8px 18px rgba(0,0,0,.6)}
+.cv-u-t{font-family:var(--display);font-size:30px;color:#6a1f17;line-height:1.15}
+.cv-u-s{font-style:italic;font-size:18px}
+.cv-under .cv-rule{background:linear-gradient(90deg,transparent,#8c2d24,transparent)}
+.cover{transition:transform 1.2s cubic-bezier(.45,.05,.25,1)}
+.cover:hover .cover-in{transform:rotateY(-14deg)}
+.cover.opening .cover-in{transform:rotateY(-180deg)}
+.cover.opening{transform:translateX(50%);pointer-events:none}
+@media (max-width:920px){.cover.opening{transform:translateX(25%) scale(.5)}}
+/* bords de page : fleche + coin corne */
+.edge{position:absolute;top:0;bottom:0;width:42px;z-index:5;border:0;padding:0;background:none;cursor:pointer;color:#6a1f17;font:400 40px/1 Georgia,serif;opacity:.45;transition:opacity .25s}
+.edge.l{left:0}.edge.r{right:0}
+.edge span{display:block;transition:transform .25s}
+.leaf.hl .edge.l,.leaf.hr .edge.r,.edge:hover,.edge:focus-visible{opacity:1}
+.leaf.hl .edge.l span,.edge.l:hover span{transform:translateX(-4px)}
+.leaf.hr .edge.r span,.edge.r:hover span{transform:translateX(4px)}
+.edge::after{content:"";position:absolute;bottom:0;width:0;height:0;transition:width .25s,height .25s}
+.edge.r::after{right:0;background:linear-gradient(135deg,#efe0b8 0 50%,#2a110d 50%);box-shadow:-3px -3px 8px rgba(40,22,6,.4)}
+.edge.l::after{left:0;background:linear-gradient(225deg,#efe0b8 0 50%,#2a110d 50%);box-shadow:3px -3px 8px rgba(40,22,6,.4)}
+.leaf.hl .edge.l::after,.leaf.hr .edge.r::after,.edge:hover::after{width:38px;height:38px}
+.edge:disabled{display:none}
+.edge.coach{opacity:1}
+.edge.coach::after{width:30px;height:30px;animation:curl 1.8s ease-in-out infinite}
+@keyframes curl{50%{width:52px;height:52px}}
+.coach-tip{position:absolute;right:54px;bottom:12px;z-index:5;padding:6px 12px;border-radius:3px;background:#2a1208;color:#f0dcae;font-size:15px;pointer-events:none;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+/* titre courant et folios */
+.folio,.rhead{position:absolute;z-index:1;pointer-events:none;color:#6b5333;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.folio{bottom:13px;width:40%;text-align:center}
+.folio.l{left:5%}.folio.r{right:5%}
+.rhead{top:13px;width:40%;text-align:center;font-style:italic}
+.rhead.l{left:5%}.rhead.r{right:5%}
+.leaf{padding-top:40px!important;padding-bottom:42px!important}
+/* tranche : l'epaisseur passe de droite a gauche pendant la lecture */
+.spread{position:relative}
+.stack{position:absolute;top:22px;bottom:16px;border-radius:2px;background:repeating-linear-gradient(90deg,#d8c698 0 2px,#8f7b52 2px 3px);box-shadow:0 2px 6px rgba(0,0,0,.6);transition:width .5s;pointer-events:none}
+.stack.l{right:calc(100% - 16px);width:calc(3px + 11px * var(--prog,0))}
+.stack.r{left:calc(100% - 16px);width:calc(14px - 11px * var(--prog,0))}
+/* barre de lecture */
+.bk-range{display:block;width:min(560px,90%);margin:10px auto 0;height:18px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.bk-range::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#c9974a calc(var(--prog,0) * 100%),#3a2a1a 0)}
+.bk-range::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:18px;margin-top:-7px;border-radius:2px;background:#e3a84e;border:1px solid #6a4a22}
+.bk-range::-moz-range-track{height:4px;background:#3a2a1a}
+.bk-range::-moz-range-progress{height:4px;background:#c9974a}
+.bk-range::-moz-range-thumb{width:10px;height:16px;border-radius:2px;background:#e3a84e;border:1px solid #6a4a22}
+@media (max-width:860px){
+  .edge{width:24px;font-size:26px;opacity:.6}
+  .rhead.l,.folio.l{display:none}.rhead.r,.folio.r{left:10%;right:10%;width:80%}
+  .coach-tip{right:30px}
+}
+/* ===== v10 : textures CC0 (voir README) ===== */
+.leaf{background:
+  linear-gradient(90deg,rgba(80,50,20,.3),transparent 6%,transparent 94%,rgba(80,50,20,.3)),
+  url(tex/paper.jpg) 0 0/520px,
+  linear-gradient(#e0cfa5,#d0bc8d);
+  background-blend-mode:normal,soft-light,normal}
+.flipper .fr{background:url(tex/paper.jpg) 0 0/520px,linear-gradient(90deg,#d8c698,#cdb98a);background-blend-mode:soft-light,normal}
+.flipper .bk{background:url(tex/paper.jpg) 0 0/520px,linear-gradient(270deg,#d2bf92,#c3ae7e);background-blend-mode:soft-light,normal}
+.cv-under{background:url(tex/paper.jpg) 0 0/520px,linear-gradient(90deg,#a8956a,#dccaa0 12%,#cfbb8c);background-blend-mode:soft-light,normal}
+.cv-front{background:radial-gradient(120% 90% at 30% 15%,rgba(255,220,180,.12),transparent 60%),linear-gradient(135deg,rgba(84,26,20,.62),rgba(32,10,8,.86) 75%),url(tex/leather.jpg) 0 0/420px}
+.spread{background:linear-gradient(rgba(62,22,18,.6),rgba(34,11,9,.82)),url(tex/leather.jpg) 0 0/420px}
+.tile::before{background:url(tex/leather.jpg) 0 0/360px;filter:grayscale(1) brightness(2.1) contrast(1.25);mix-blend-mode:overlay;opacity:.9}
+.tiles{background:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 2px,transparent 2px 96px),linear-gradient(rgba(14,8,4,.66),rgba(14,8,4,.74)),url(tex/wood.jpg) 0 0/460px}
+.tiles::after{background:linear-gradient(rgba(255,190,120,.12),rgba(20,10,4,.35) 45%,rgba(10,5,2,.7)),url(tex/wood.jpg) 0 0/460px}
 .reset-row{margin:40px 0 10px;text-align:center}
 .reset-btn{font:inherit;font-size:15px;background:none;color:var(--parch-dim);border:1px dashed var(--line);padding:7px 16px;border-radius:3px;cursor:pointer}
 .reset-btn:hover{color:var(--parch);border-color:#a5483c}
@@ -704,12 +779,22 @@ body.fs2 .pages p{font-size:23px}
   <p class="hint"><span data-i="cure_hint">Un livre qui se lit à deux pages. Les phrases soulignées en pointillés sont des rumeurs, les mots soulignés d'or sont des mots clés : cliquez pour les noter dans votre carnet.</span> <span id="rum-count"></span></p>
   <div class="book-stage">
     <button class="cover" id="cover" type="button">
+      <span class="cv-under" aria-hidden="true">
+        <span class="cv-u-t" data-i="cover_title">Ce que j'ai vu d'Eterna</span>
+        <span class="cv-rule"></span>
+        <span class="cv-u-s" data-i="cv_first">Préface</span>
+      </span>
       <span class="cover-in">
+        <span class="cv-front">
         <span class="cv-orn" aria-hidden="true">✠</span>
         <span class="cv-title" data-i="cover_title">Ce que j'ai vu d'Eterna</span>
         <span class="cv-rule" aria-hidden="true"></span>
         <span class="cv-sub" data-i="cover_sub">écrit par un vieux prêtre, réfugié à Lastoria</span>
         <span class="cv-hint" data-i="cover_hint">Ouvrir le livre</span>
+        </span>
+        <span class="cv-back" aria-hidden="true">
+          <span class="cv-ex"><span class="cv-orn">✠</span><span data-i="cv_ex">Ex-libris</span><b data-i="cv_lib">Bibliothèque de Lastoria</b></span>
+        </span>
       </span>
     </button>
     <div class="book" id="book">
@@ -1362,7 +1447,7 @@ body.fs2 .pages p{font-size:23px}
     brand:["Bibliothèque de Lastoria","Lastoria Library"],
     nav_cure:["Le livre du curé","The priest's book"],nav_fol:["Le feuillet du fol","The fool's page"],nav_colons:["Les premiers colons","The first colonists"],nav_voix:["Qui parle ?","Who speaks?"],
     nav_terres:["Les terres","The lands"],nav_best:["Bestiaire des rumeurs","Bestiary of rumours"],nav_chrono:["Chronologie","Timeline"],nav_gal:["Pages à partager","Pages to share"],
-    cat_game:["Le jeu","The game"],cat_hist:["Histoires","Stories"],cat_map:["Carte","Map"],cat_best:["Bestiaire","Bestiary"],cat_chrono:["Chronologie","Timeline"],cat_share:["Pages à partager","Pages to share"],
+    cat_game:["Le jeu","The game"],cv_first:["Préface","Preface"],cv_ex:["Ex-libris","Ex libris"],cv_lib:["Bibliothèque de Lastoria","Lastoria Library"],cat_hist:["Histoires","Stories"],cat_map:["Carte","Map"],cat_best:["Bestiaire","Bestiary"],cat_chrono:["Chronologie","Timeline"],cat_share:["Pages à partager","Pages to share"],
     notebook:["Carnet","Notebook"],
     cure_hint:["Un livre qui se lit à deux pages. Les phrases soulignées en pointillés sont des rumeurs, les mots soulignés d'or sont des mots clés : cliquez pour les noter dans votre carnet.","A book read two pages at a time. Sentences underlined with dots are rumours, words underlined in gold are keywords: click to add them to your notebook."],
     cover_title:["Ce que j'ai vu d'Eterna","What I Saw of Eterna"],cover_sub:["écrit par un vieux prêtre, réfugié à Lastoria","written by an old priest, a refugee in Lastoria"],cover_hint:["Ouvrir le livre","Open the book"],
@@ -1553,7 +1638,7 @@ body.fs2 .pages p{font-size:23px}
   function isNarrow(){return window.matchMedia('(max-width:860px)').matches}
   function layout(){
     if(!book.classList.contains('on'))return;
-    var ph=document.body.classList.contains('inbook')?Math.max(300,window.innerHeight-(document.querySelector('#book .book-ui').offsetHeight||45)-140):Math.max(380,Math.min(680,Math.round(window.innerHeight*0.66)));
+    var ph=document.body.classList.contains('inbook')?Math.max(300,window.innerHeight-(document.querySelector('#book .book-ui').offsetHeight||45)-188):Math.max(380,Math.min(680,Math.round(window.innerHeight*0.66)));
     leaf.style.setProperty('--ph',ph+'px');
     var gap=parseFloat(getComputedStyle(pages).columnGap)||0;
     var W=pv.clientWidth;if(W<50)return;
@@ -1571,9 +1656,10 @@ body.fs2 .pages p{font-size:23px}
     prevB.disabled=cur<=0;nextB.disabled=cur>=total-1;
     var ci=0;heads.forEach(function(h,n){if(h.i<=cur)ci=n});if(heads.length)sel.selectedIndex=ci;
     S.spread=cur;hideTip();
+    bkUi.update(heads.length?heads[ci].t:'');
     if(heads.length&&ci>S.maxc){S.maxc=ci;if(refreshMap)refreshMap(true)}
     $('rdbar').style.width=(total>1?Math.round(cur/(total-1)*100):0)+'%';
-    document.body.classList.add('inbook');
+    if(curRoom==='cure')document.body.classList.add('inbook');
     tutor();
     if(cur>=total-1&&total>1&&!S.flags.end){S.flags.end=1;save();refresh()}else{save()}
   }
@@ -1581,6 +1667,7 @@ body.fs2 .pages p{font-size:23px}
     i=Math.max(0,Math.min(total-1,i));
     if(i===want&&!silent)return;
     var dir=i>want?1:-1;want=i;
+    if(!silent&&!S.flags.turned){S.flags.turned=1}
     if(silent||reduce||flipping||!book.classList.contains('on')){cur=i;afterGo();return}
     flipping=true;
     flipper.className='flipper '+(dir>0?'fwd':'back')+(isNarrow()?' single':'');
@@ -1588,17 +1675,58 @@ body.fs2 .pages p{font-size:23px}
     setTimeout(function(){cur=want;afterGo()},470);
     setTimeout(function(){flipper.className='flipper';flipping=false},720);
   }
+  /* v9 : bords de page, folios, titre courant, tranche, barre de lecture */
+  var bkUi=(function(){
+    function mk(tag,cls,parent){var e=document.createElement(tag);e.className=cls;parent.appendChild(e);return e}
+    var spread=leaf.parentNode;
+    var stL=mk('i','stack l',spread),stR=mk('i','stack r',spread);
+    stL.setAttribute('aria-hidden','true');stR.setAttribute('aria-hidden','true');
+    var hl=mk('span','rhead l',leaf),hr=mk('span','rhead r',leaf),fl=mk('span','folio l',leaf),fr=mk('span','folio r',leaf);
+    function edge(side,sign,dir){
+      var b=mk('button','edge '+side,leaf);b.type='button';mk('span','',b).textContent=sign;
+      b.addEventListener('click',function(){go(want+dir)});return b;
+    }
+    var eL=edge('l','‹',-1),eR=edge('r','›',1);
+    var tip=mk('span','coach-tip',leaf);tip.setAttribute('aria-hidden','true');
+    var range=document.createElement('input');range.type='range';range.className='bk-range';range.min=0;range.step=1;
+    spread.parentNode.insertBefore(range,spread.nextSibling);
+    range.addEventListener('input',function(){go(parseInt(range.value,10)||0,true)});
+    range.addEventListener('change',function(){paper()});
+    leaf.addEventListener('mousemove',function(e){
+      var r=leaf.getBoundingClientRect(),left=e.clientX<r.left+r.width/2,onWord=!!e.target.closest('.rum,.kw');
+      leaf.classList.toggle('hl',left&&!onWord);leaf.classList.toggle('hr',!left&&!onWord);
+    });
+    leaf.addEventListener('mouseleave',function(){leaf.classList.remove('hl','hr')});
+    return {update:function(chapter){
+      var n=isNarrow(),prog=total>1?cur/(total-1):0;
+      spread.style.setProperty('--prog',prog);range.style.setProperty('--prog',prog);
+      range.max=total-1;range.value=cur;
+      range.setAttribute('aria-label',L('Avancer dans le livre','Move through the book'));
+      hl.textContent=L("Ce que j'ai vu d'Eterna","What I Saw of Eterna");
+      hr.textContent=chapter;
+      fl.textContent=n?'':'— '+(cur*2+1)+' —';
+      fr.textContent='— '+(n?cur+1:cur*2+2)+' —';
+      eL.disabled=cur<=0;eR.disabled=cur>=total-1;
+      eL.setAttribute('aria-label',L('Page précédente','Previous page'));
+      eR.setAttribute('aria-label',L('Page suivante','Next page'));
+      var coach=!S.flags.turned&&cur<total-1;
+      eR.classList.toggle('coach',coach);tip.style.display=coach?'':'none';
+      tip.textContent=L('Cliquez le bord pour tourner','Click the edge to turn');
+      pgLbl.textContent='Page '+(n?(cur+1)+' / '+total:(cur*2+1)+'–'+(cur*2+2)+' / '+(total*2));
+    }};
+  })();
+
   function openBook(instant){
     cover.classList.add('opening');if(!instant)bookThud(true);
     var finish=function(){
-      cover.style.display='none';book.classList.add('on');document.body.classList.add('inbook');S.open=1;save();
+      cover.style.display='none';book.classList.add('on');if(curRoom==='cure')document.body.classList.add('inbook');S.open=1;save();
       want=S.spread||0;layout();
       if(document.fonts&&document.fonts.ready){document.fonts.ready.then(layout)}
     };
-    if(instant){finish()}else{setTimeout(finish,820)}
+    if(instant||reduce){finish()}else{setTimeout(finish,1350)}
   }
   cover.addEventListener('click',function(){openBook(false)});
-  $('close-book').addEventListener('click',function(){bookThud(false);book.classList.remove('on');cover.style.display='';cover.classList.remove('opening');S.open=0;save();document.body.classList.remove('inbook');$('rdbar').style.width='0';clearTut()});
+  $('close-book').addEventListener('click',function(){bookThud(false);book.classList.remove('on');cover.style.display='';void cover.offsetWidth;cover.classList.remove('opening');S.open=0;save();document.body.classList.remove('inbook');$('rdbar').style.width='0';clearTut()});
   prevB.addEventListener('click',function(){go(want-1)});
   nextB.addEventListener('click',function(){go(want+1)});
   sel.addEventListener('change',function(){go(parseInt(sel.value,10)||0)});
@@ -1721,10 +1849,10 @@ body.fs2 .pages p{font-size:23px}
     var ng=$('ng-hist');ng.classList.toggle('cur',['cure','fol','colons','voix'].indexOf(h)>=0);ng.classList.remove('open');$('ngb-hist').setAttribute('aria-expanded','false');
     if(h!=='accueil'&&h!=='jeu'&&!S.rooms[h]){S.rooms[h]=1;save();setTimeout(function(){toast(L("Nouvelle salle ouverte : ","New room opened: ")+P(NAMES[h])+".")},cineBusy?2300:0)}
     decorate();extras();
-    if(h==='cure'){if(S.open&&!book.classList.contains('on')){openBook(true)}else{layout()}}
+    if(h==='cure'){if(book.classList.contains('on'))document.body.classList.add('inbook');if(S.open&&!book.classList.contains('on')){openBook(true)}else{layout()}}
     hideTip();
     if(h!=='cure'){document.body.classList.remove('inbook');$('rdbar').style.width='0';clearTut()}
-    else if(book.classList.contains('on')){document.body.classList.add('inbook');layout()}
+    else if(book.classList.contains('on')){document.body.classList.add('inbook')}
     if(h==='terres')setTimeout(inkNew,cineBusy?2500:400);
     if(h==='chronologie')setTimeout(writeNew,cineBusy?2500:400);
     window.scrollTo(0,0);
@@ -2260,7 +2388,7 @@ body.fs2 .pages p{font-size:23px}
       if(e.key==='ArrowRight')openImg(gi+1);
       return;
     }
-    if(e.key==='Escape'&&drawer.classList.contains('on')){closeDrawer();return}
+    if(e.key==='Escape'&&drawer.classList.contains('on')){e.preventDefault();closeDrawer();return}
     if(curRoom==='cure'&&book.classList.contains('on')&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){
       if(e.key==='ArrowRight')go(want+1);
       if(e.key==='ArrowLeft')go(want-1);
@@ -2305,12 +2433,13 @@ body.fs2 .pages p{font-size:23px}
   (function(){
     var ui=document.querySelector('#book .book-ui');
     function mk(txt,cls,fn){var b=document.createElement('button');b.type='button';b.textContent=txt;if(cls)b.className=cls;b.addEventListener('click',fn);ui.appendChild(b);return b}
-    mk('A−','mini',function(){S.fs=Math.max(0,S.fs-1);save();applyFs();layout()}).setAttribute('aria-label','Texte plus petit / Smaller text');
-    mk('A+','mini',function(){S.fs=Math.min(2,S.fs+1);save();applyFs();layout()}).setAttribute('aria-label','Texte plus grand / Larger text');
+    function resize(d){var at=total>1?want/(total-1):0;S.fs=Math.max(0,Math.min(2,S.fs+d));applyFs();layout();go(Math.round(at*(total-1)),true)}
+    mk('A−','mini',function(){resize(-1)}).setAttribute('aria-label','Texte plus petit / Smaller text');
+    mk('A+','mini',function(){resize(1)}).setAttribute('aria-label','Texte plus grand / Larger text');
     var nb=mk('','mini nbk',function(e){e.stopPropagation();openDrawer()});
     nb.textContent='✎';nb.setAttribute('aria-label','Carnet / Notebook');nb.title='Carnet / Notebook';
     document.addEventListener('keydown',function(e){
-      if(e.key==='Escape'&&curRoom==='cure'&&book.classList.contains('on')&&!drawer.classList.contains('on')&&!lb.classList.contains('on')&&!cineBusy)$('close-book').click();
+      if(e.key==='Escape'&&!e.defaultPrevented&&curRoom==='cure'&&book.classList.contains('on')&&!drawer.classList.contains('on')&&!lb.classList.contains('on')&&!cineBusy)$('close-book').click();
     });
     applyFs();
   })();

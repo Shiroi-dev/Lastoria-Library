@@ -11,3 +11,7 @@
 *.fbx
 *.glb
 *.zip
+# exception voulue (2026-12-12) : trois textures CC0, voir README
+!tex/leather.jpg
+!tex/wood.jpg
+!tex/paper.jpg
