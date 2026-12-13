@@ -262,7 +262,7 @@ body.dread .cdl.lit::before{animation:none;opacity:0}
 @keyframes sweep{from{transform:translateX(-55%);opacity:1}to{transform:translateX(55%);opacity:0}}
 .ribbon{position:absolute;top:-8px;right:12px;width:18px;height:74px;background:linear-gradient(#a53a32,#6a211c);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);z-index:3}
 .pv{overflow:hidden;height:var(--ph,560px)}
-.pages{position:relative;height:var(--ph,560px);column-count:2;column-gap:88px;column-fill:auto;transition:left .65s cubic-bezier(.5,0,.2,1)}
+.pages{position:relative;height:var(--ph,560px);-webkit-column-count:2;column-count:2;-webkit-column-gap:88px;column-gap:88px;-webkit-column-fill:auto;column-fill:auto;transition:left .65s cubic-bezier(.5,0,.2,1)}
 .pages h2{font-size:25px;color:#6a1f17;margin:1.1em 0 .45em;break-after:avoid-column;break-inside:avoid}
 .pages h2:first-of-type{margin-top:0}
 .pages p{font-size:19px;line-height:1.55;margin:0 0 .85em;text-align:justify;hyphens:auto}
@@ -277,7 +277,8 @@ body.dread .cdl.lit::before{animation:none;opacity:0}
 .book-ui button:disabled{opacity:.35;cursor:default}
 .book-ui .pg{min-width:150px;text-align:center;color:var(--parch-dim);font-size:16px}
 @media (max-width:860px){
-  .pages{column-count:1;column-gap:44px}
+  /* Safari ne decoupe rien avec column-count:1 : il faut une largeur de colonne, plus large que la page */
+  .pages{-webkit-column-count:auto;column-count:auto;-webkit-column-width:2000px;column-width:2000px;-webkit-column-gap:44px;column-gap:44px}
   .leaf::after{display:none}
   .leaf{padding:22px 24px}.spread{padding:14px 10px}
   .ribbon{right:8px}
@@ -883,8 +884,8 @@ body.dread .slab .sheet p:not(.prov){animation:tremble .14s linear infinite}
   .desk .frag{padding:34px 22px 104px}
   .desk .frag p{font-size:19px}
 }
-.pages .fin{break-inside:avoid;text-align:center;padding:26px 8px 0;color:#3a2410}
-.pages .fin.newpage{break-before:column;padding-top:calc(var(--ph) * .28)}
+.pages .fin{-webkit-column-break-inside:avoid;break-inside:avoid;text-align:center;padding:26px 8px 0;color:#3a2410}
+.pages .fin.newpage{-webkit-column-break-before:always;break-before:column;padding-top:calc(var(--ph) * .28)}
 .pages .fin svg{display:block;width:min(220px,70%);margin:0 auto 18px;opacity:.75}
 .pages .fin span{display:block;font-style:italic;font-size:.82em;line-height:1.5;color:#6b5333;text-indent:0}
 .reset-row{margin:40px 0 10px;text-align:center}
@@ -1883,7 +1884,7 @@ body.dread .slab .sheet p:not(.prov){animation:tremble .14s linear infinite}
     if(location.search.indexOf('diag')<0)return;
     var d=document.getElementById('diag');if(!d){d=document.createElement('pre');d.id='diag';d.style.cssText='position:fixed;left:6px;top:6px;z-index:99;margin:0;padding:6px 8px;font:11px monospace;background:#000;color:#d8c9a6;white-space:pre-wrap;max-width:92vw;pointer-events:none';document.body.appendChild(d)}
     var f=pages.querySelector('.fin');
-    d.textContent='v2  pages '+total+'  cur '+cur+'\nscrollW '+pages.scrollWidth+'  pv '+pv.clientWidth+'x'+pv.clientHeight+'\npagesH '+pages.offsetHeight+'  finX '+(f?f.offsetLeft:'-')+'  step '+Math.round(step)+'\n'+innerWidth+'x'+innerHeight+'  '+navigator.userAgent.replace('Mozilla/5.0 ','');
+    d.textContent='v3  pages '+total+'  cur '+cur+'\nscrollW '+pages.scrollWidth+'  pv '+pv.clientWidth+'x'+pv.clientHeight+'\npagesH '+pages.offsetHeight+'  finX '+(f?f.offsetLeft:'-')+'  step '+Math.round(step)+'\n'+innerWidth+'x'+innerHeight+'  '+navigator.userAgent.replace('Mozilla/5.0 ','');
   }
   function layout(){
     if(!book.classList.contains('on'))return;
